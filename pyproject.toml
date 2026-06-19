@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenizer-transfer-framework"
+version = "0.1.0"
+description = "Writing-system-level tokenizer analysis and fixed-vocabulary token replacement helpers for MATT workshops."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Bogdan Didenko" }
+]
+dependencies = [
+  "transformers>=4.45",
+  "tokenizers>=0.20",
+  "huggingface_hub>=0.24",
+  "unicodedataplus>=16.0",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+visualize = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+]
+test = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["tokenizer_transfer_framework*"]
