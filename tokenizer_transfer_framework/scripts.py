@@ -7,6 +7,7 @@ so that, e.g., Hiragana/Katakana fold into a single "Japanese" bucket.
 
 from __future__ import annotations
 
+import unicodedata
 import re
 
 try:
@@ -84,8 +85,44 @@ def primary_script(text: str) -> str:
     """Best-effort single label for a token (first alphabetical bucket)."""
     scripts = token_scripts(text)
     if not scripts:
-        return "Common/Other"
+        return common_token_class(text)
     return sorted(scripts)[0]
+
+
+def common_token_class(text: str) -> str:
+    """Classify tokens with no target writing-system script.
+
+    Unicode marks digits, punctuation, math/currency signs, controls, and many
+    byte-level fragments as "Common" or "Inherited" rather than as Latin,
+    Cyrillic, Han, etc. Keeping them as one giant "Common/Other" bucket hides
+    useful structure, so the workshop visualizations split them into these
+    operational classes.
+    """
+    if "\ufffd" in text:
+        return "Byte/Invalid"
+    if text == "" or text.isspace():
+        return "Whitespace"
+
+    chars = [ch for ch in text if not ch.isspace()]
+    if not chars:
+        return "Whitespace"
+
+    categories = [unicodedata.category(ch) for ch in chars]
+    if all(cat.startswith("N") for cat in categories):
+        return "Number"
+    if all(cat.startswith("P") for cat in categories):
+        return "Punctuation"
+    if all(cat.startswith("S") for cat in categories):
+        return "Symbol"
+    if all(cat.startswith(("P", "S")) for cat in categories):
+        return "Punctuation/Symbol"
+    if all(cat.startswith(("P", "S", "N")) for cat in categories):
+        return "Punctuation/Symbol/Number"
+    if all(cat.startswith("C") for cat in categories):
+        return "Control"
+    if any(cat.startswith("L") for cat in categories):
+        return "Common Letter"
+    return "Other Common"
 
 
 def classify_vocab(
@@ -114,6 +151,8 @@ def classify_vocab(
         else:
             decoded = token.replace(metaspace_marker, " ")
         scripts = token_scripts(decoded)
+        script_label = ",".join(sorted(scripts)) if scripts else common_token_class(decoded)
+        primary_label = sorted(scripts)[0] if scripts else script_label
         protected = bool(scripts & protected_scripts)
         removable = bool(scripts & removable_scripts) and not protected
         if SPECIAL_LIKE.match(decoded):
@@ -123,8 +162,9 @@ def classify_vocab(
             "token": token,
             "token_id": int(token_id),
             "decoded": decoded,
-            "scripts": ",".join(sorted(scripts)) if scripts else "Common/Other",
-            "primary_script": sorted(scripts)[0] if scripts else "Common/Other",
+            "scripts": script_label,
+            "primary_script": primary_label,
+            "common_class": "" if scripts else script_label,
             "protected": protected,
             "removable": removable,
         })

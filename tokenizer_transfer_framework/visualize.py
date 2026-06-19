@@ -349,8 +349,8 @@ def _reason(
         if primary in protected_scripts:
             return f"{primary} is a protected writing system"
         return "protected (special-like surface)"
-    if primary == "Common/Other":
-        return "no target writing system (punctuation / bytes)"
+    if row.get("common_class"):
+        return f"{row['common_class']} token; kept as shared tokenizer infrastructure"
     return f"{primary} is neither protected nor removable"
 
 

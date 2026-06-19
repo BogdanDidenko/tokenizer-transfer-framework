@@ -48,6 +48,7 @@ from .loading import LoadedTokenizer, detect_family, load_tokenizer
 from .scripts import (
     DEFAULT_PROTECTED_SCRIPTS,
     DEFAULT_REMOVABLE_SCRIPTS,
+    common_token_class,
     classify_scripts,
     classify_vocab,
     token_scripts,
@@ -90,6 +91,7 @@ __all__ = [
     # script helpers
     "classify_scripts",
     "classify_vocab",
+    "common_token_class",
     "token_scripts",
     "DEFAULT_PROTECTED_SCRIPTS",
     "DEFAULT_REMOVABLE_SCRIPTS",
