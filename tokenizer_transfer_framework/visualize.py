@@ -156,11 +156,11 @@ def visualize_tokenizer_analysis(
     _draw_donut(ax_donut, report.script_counts, top=top_scripts)
     _draw_barh(
         ax_script_bar, report.script_counts,
-        title="Writing systems by token count", color="#3b7dd8",
+        title="Writing systems by token count", color="#3b7dd8", top=14,
     )
     _draw_barh(
         ax_removable_bar, report.removable_script_counts,
-        title="Removable tokens by writing system", color="#d8743b",
+        title="Removable tokens by writing system", color="#d8743b", top=14,
     )
 
     fig.suptitle(
@@ -428,15 +428,22 @@ def _draw_donut(ax, counts: dict, *, top: int) -> None:
     ax.set_aspect("equal")
 
 
-def _draw_barh(ax, counts: dict, *, title: str, color: str) -> None:
+def _draw_barh(ax, counts: dict, *, title: str, color: str, top: int | None = None) -> None:
     ax.set_title(title, fontsize=12, fontweight="bold")
-    items = sorted(counts.items(), key=lambda kv: (kv[1], kv[0]))  # asc for barh
+    raw_items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    if top is not None and len(raw_items) > top:
+        shown = raw_items[:top]
+        other = sum(int(v) for _, v in raw_items[top:])
+        if other:
+            shown.append(("Other", other))
+        raw_items = shown
+    items = sorted(raw_items, key=lambda kv: (kv[1], kv[0]))  # asc for barh
     if not items:
         ax.axis("off")
         ax.text(0.5, 0.5, "none", ha="center", va="center")
         return
 
-    labels = [str(k) for k, _ in items]
+    labels = [_shorten(str(k), 22) for k, _ in items]
     values = [int(v) for _, v in items]
     ypos = range(len(labels))
     bars = ax.barh(list(ypos), values, color=color)
