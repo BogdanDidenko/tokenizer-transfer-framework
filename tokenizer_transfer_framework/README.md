@@ -157,7 +157,10 @@ table (including the explicit list of excluded unsafe-byte tokens).
 
 ## Smoke test
 
-`matt_tutorials/smoke_test_tokenizer_transfer.py` runs the full tokenizer-only
-flow on Llama-3.2-1B plus Lapa: analyze, select all non-Latin slots, adapt, and
-validate zero invalid rows. It does not load models, run training, or require a
-GPU.
+The repository includes offline verifiers that do not download large models and
+do not require a GPU:
+
+```bash
+python verify_offline_tokenizer_transfer.py
+python verify_offline_tokenizer_visualize.py
+```
