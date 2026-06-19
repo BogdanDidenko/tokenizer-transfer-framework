@@ -100,8 +100,25 @@ def common_token_class(text: str) -> str:
     """
     if "\ufffd" in text:
         return "Byte/Invalid"
-    if text == "" or text.isspace():
-        return "Whitespace"
+    if text == "":
+        return "Other Common"
+    if text.isspace():
+        chars = set(text)
+        if chars <= {" "}:
+            return "Space"
+        if chars <= {"\n", "\r"}:
+            return "Newline"
+        if chars <= {"\t"}:
+            return "Tab"
+        if "\u00a0" in chars:
+            return "NBSP Whitespace"
+        if "\u3000" in chars:
+            return "Ideographic Whitespace"
+        if any(ch in chars for ch in ("\n", "\r")):
+            return "Mixed Newline Whitespace"
+        if all(unicodedata.category(ch).startswith("C") for ch in chars):
+            return "Control Whitespace"
+        return "Mixed Whitespace"
 
     chars = [ch for ch in text if not ch.isspace()]
     if not chars:

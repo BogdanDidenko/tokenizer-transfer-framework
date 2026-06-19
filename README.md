@@ -47,10 +47,11 @@ example token tables.
 
 Tokens without a target writing-system script are split into operational
 classes instead of being left in one large `Common/Other` bucket: `Number`,
-`Punctuation`, `Symbol`, `Whitespace`, `Byte/Invalid`, `Control`, and related
-mixed common-token classes. These tokens are kept by the default policy because
-they are shared tokenizer infrastructure for text, code, markup, numbers, and
-prompt formatting.
+`Punctuation`, `Symbol`, `Space`, `Newline`, `Tab`, `NBSP Whitespace`,
+`Ideographic Whitespace`, `Byte/Invalid`, `Control`, and related mixed
+common-token classes. These tokens are kept by the default policy because they
+are shared tokenizer infrastructure for text, code, markup, numbers, and prompt
+formatting.
 
 ## Supported tokenizer families
 
