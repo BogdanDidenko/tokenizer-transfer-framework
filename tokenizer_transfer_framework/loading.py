@@ -13,6 +13,7 @@ could be built), the backend JSON, the vocab/merges, and a detected family.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -146,6 +147,11 @@ def _looks_like_hf_tokenizer(obj: Any) -> bool:
     return hasattr(obj, "get_vocab") and hasattr(obj, "backend_tokenizer")
 
 
+def _hf_token_arg() -> str | bool:
+    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN")
+    return token if token else False
+
+
 def load_tokenizer(tokenizer_or_path: Any) -> LoadedTokenizer:
     """Load any supported reference into a :class:`LoadedTokenizer`."""
     # 1) Already a fast tokenizer.
@@ -182,7 +188,12 @@ def load_tokenizer(tokenizer_or_path: Any) -> LoadedTokenizer:
     # 3) Directory or HF id -> AutoTokenizer.
     from transformers import AutoTokenizer
 
-    hf = AutoTokenizer.from_pretrained(source, use_fast=True, trust_remote_code=True)
+    hf = AutoTokenizer.from_pretrained(
+        source,
+        use_fast=True,
+        trust_remote_code=True,
+        token=_hf_token_arg(),
+    )
     data = _backend_json_from_hf(hf)
     family, evidence = detect_family(data)
     return LoadedTokenizer(
