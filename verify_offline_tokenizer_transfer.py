@@ -182,6 +182,25 @@ else:
             bpe_result.info["bpe_tokens_inserted_total"],
         ))
 
+        base_rebuild_manifest = ttf.select_replacement_slots(str(bpe_base_dir), {"Han": 6})
+        base_rebuild_result = ttf.adapt_tokenizer(
+            str(bpe_base_dir),
+            ["на"],
+            base_rebuild_manifest,
+            out_dir=root / "bpe_guided_base_rebuild_out",
+            insertion="bpe_guided",
+            target_script_base_rebuild="cyrillic",
+            target_script_base_letters=["н", "а"],
+        )
+        assert base_rebuild_result.info["base_rebuild"]["tokens_inserted"] == 5
+        assert base_rebuild_result.inserted == 1
+        rep = base_rebuild_result.replacements[0]
+        assert rep.raw_text == "на"
+        ids = base_rebuild_result.tokenizer.encode("на", add_special_tokens=False)
+        assert ids == [rep.new_token_id], (ids, rep)
+        assert base_rebuild_result.info["bpe_tokens_inserted_total"] == 6
+        print("Cyrillic base rebuild before BPE-guided insertion: OK")
+
 # 8) Unsafe-surface detection for validation exclusions.
 assert ttf.is_unsafe_surface("ok")[0] is False
 assert ttf.is_unsafe_surface("a�b")[0] is True

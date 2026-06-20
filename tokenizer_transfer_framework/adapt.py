@@ -25,6 +25,7 @@ from .bpe_insert import (
     SlotAllocator,
     build_merge_ranks,
     ensure_token_exists,
+    merge_like,
     simulate_bpe,
     verify_vocab_atomic,
 )
@@ -57,6 +58,174 @@ def added_token_record(content: str, token_id: int, *, special: bool = False) ->
         "rstrip": False,
         "normalized": False,
         "special": bool(special),
+    }
+
+
+def default_cyrillic_base_letters() -> list[str]:
+    """Cyrillic base inventory used by the Ukrainian tokenizer surgery paper."""
+    base_upper = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЬЮЯ"
+    base_lower = "абвгдежзийклмнопрстуфхцчшщьюя"
+    ukrainian_upper = "ҐЄІЇ"
+    ukrainian_lower = "ґєії"
+    russian_upper = "ЁЪЫЭ"
+    russian_lower = "ёъыэ"
+    belarusian_upper = "ЎІ"
+    belarusian_lower = "ўі"
+    return sorted(set(
+        base_upper + base_lower +
+        ukrainian_upper + ukrainian_lower +
+        russian_upper + russian_lower +
+        belarusian_upper + belarusian_lower
+    ))
+
+
+def _insert_direct_bpe_token(
+    token: str,
+    left: str,
+    right: str,
+    vocab: dict[str, int],
+    merges: list,
+    merge_ranks: dict[tuple[str, str], int],
+    allocator: SlotAllocator,
+    *,
+    merge_template,
+    id_to_token: dict[int, str],
+    inserted_records: list[dict],
+    role: str,
+    surface: str,
+) -> bool:
+    if token in vocab:
+        return False
+    if left not in vocab or right not in vocab:
+        raise RuntimeError(
+            f"Cannot rebuild base token {surface!r}: missing merge operand(s) "
+            f"{left!r} in vocab={left in vocab}, {right!r} in vocab={right in vocab}"
+        )
+    token_id = allocator.allocate()
+    vocab[token] = token_id
+    id_to_token[token_id] = token
+    merges.append(merge_like(left, right, merge_template))
+    merge_ranks[(left, right)] = len(merges) - 1
+    inserted_records.append({
+        "token": token,
+        "token_id": token_id,
+        "intermediate": False,
+        "for_donor": surface,
+        "role": role,
+    })
+    return True
+
+
+def rebuild_cyrillic_base_tokens(
+    vocab: dict[str, int],
+    merges: list,
+    merge_ranks: dict[tuple[str, str], int],
+    allocator: SlotAllocator,
+    *,
+    merge_template,
+    id_to_token: dict[int, str],
+    inserted_records: list[dict],
+    letters: Iterable[str] | None = None,
+) -> dict[str, int]:
+    """Rebuild the Cyrillic base inventory from the paper.
+
+    This creates missing single-letter Cyrillic tokens and missing leading-space
+    Cyrillic letter tokens as ordinary BPE entries before larger donor tokens
+    are inserted.
+    """
+    letters = list(letters) if letters is not None else default_cyrillic_base_letters()
+    space_bl = encode_to_byte_level(" ")
+
+    added_space_lead = 0
+    added_letters = 0
+    added_space_letters = 0
+    already_present = 0
+
+    lead_tokens: dict[int, str] = {}
+    for letter in letters:
+        letter_bytes = letter.encode("utf-8")
+        if len(letter_bytes) != 2:
+            continue
+        lead_byte = int(letter_bytes[0])
+        key = encode_to_byte_level(letter)
+        lead_tokens[lead_byte] = key[0]
+
+    for lead_token in sorted(set(lead_tokens.values())):
+        space_lead = space_bl + lead_token
+        if space_lead in vocab:
+            already_present += 1
+            continue
+        _insert_direct_bpe_token(
+            space_lead,
+            space_bl,
+            lead_token,
+            vocab,
+            merges,
+            merge_ranks,
+            allocator,
+            merge_template=merge_template,
+            id_to_token=id_to_token,
+            inserted_records=inserted_records,
+            role="cyrillic_base_space_lead",
+            surface=f"<space>{lead_token}",
+        )
+        added_space_lead += 1
+
+    for letter in letters:
+        key = encode_to_byte_level(letter)
+        if key in vocab:
+            already_present += 1
+            continue
+        if len(key) != 2:
+            continue
+        _insert_direct_bpe_token(
+            key,
+            key[0],
+            key[1],
+            vocab,
+            merges,
+            merge_ranks,
+            allocator,
+            merge_template=merge_template,
+            id_to_token=id_to_token,
+            inserted_records=inserted_records,
+            role="cyrillic_base_letter",
+            surface=letter,
+        )
+        added_letters += 1
+
+    for letter in letters:
+        key = encode_to_byte_level(" " + letter)
+        if key in vocab:
+            already_present += 1
+            continue
+        if len(key) != 3:
+            continue
+        left = key[:2]
+        right = key[2]
+        _insert_direct_bpe_token(
+            key,
+            left,
+            right,
+            vocab,
+            merges,
+            merge_ranks,
+            allocator,
+            merge_template=merge_template,
+            id_to_token=id_to_token,
+            inserted_records=inserted_records,
+            role="cyrillic_base_space_letter",
+            surface=" " + letter,
+        )
+        added_space_letters += 1
+
+    return {
+        "added_space_lead_tokens": added_space_lead,
+        "added_letter_tokens": added_letters,
+        "added_space_letter_tokens": added_space_letters,
+        "already_present_or_retained": already_present,
+        "letters_requested": len(letters),
+        "tokens_inserted": added_space_lead + added_letters + added_space_letters,
     }
 
 
@@ -99,6 +268,8 @@ def adapt_tokenizer(
     donor_scripts: Iterable[str] | None = None,
     donor_min_surface_len: int = 2,
     insertion: str = "added_token",
+    target_script_base_rebuild: str | None = None,
+    target_script_base_letters: Iterable[str] | None = None,
     donor_tokens_as_special: bool = False,
     validate: bool = True,
 ) -> AdaptationResult:
@@ -127,6 +298,10 @@ def adapt_tokenizer(
         raise ValueError("insertion must be 'added_token' or 'bpe_guided'")
     if insertion == "bpe_guided" and donor_tokens_as_special:
         raise ValueError("donor_tokens_as_special is only valid with insertion='added_token'")
+    if target_script_base_rebuild is not None and insertion != "bpe_guided":
+        raise ValueError("target_script_base_rebuild is only valid with insertion='bpe_guided'")
+    if target_script_base_rebuild not in {None, "cyrillic"}:
+        raise ValueError("target_script_base_rebuild must be None or 'cyrillic'")
 
     base_loaded = load_tokenizer(base_tokenizer_or_path)
     if base_loaded.is_sentencepiece_like:
@@ -197,6 +372,7 @@ def adapt_tokenizer(
     replacements: list[Replacement] = []
     excluded_donor: list[dict] = []
     inserted_bpe_tokens: list[dict] = []
+    base_rebuild_info: dict[str, int] = {}
 
     if insertion == "added_token":
         seen_contents = {at.get("content") for at in data.get("added_tokens", [])}
@@ -249,6 +425,19 @@ def adapt_tokenizer(
         merge_template = merges[0] if merges else ["", ""]
         allocator = SlotAllocator(free_ids)
         seen_model_tokens: set[str] = set()
+
+        if target_script_base_rebuild == "cyrillic":
+            base_rebuild_info = rebuild_cyrillic_base_tokens(
+                vocab,
+                merges,
+                merge_ranks,
+                allocator,
+                merge_template=merge_template,
+                id_to_token=id_to_token,
+                inserted_records=inserted_bpe_tokens,
+                letters=target_script_base_letters,
+            )
+
         ordered_donors = sorted(
             donor_candidates,
             key=lambda d: (len(encode_to_byte_level(d.raw_text)), int(d.donor_id)),
@@ -349,6 +538,8 @@ def adapt_tokenizer(
         "method": f"fixed_vocab_{insertion}",
         "family": base_loaded.family,
         "insertion": insertion,
+        "target_script_base_rebuild": target_script_base_rebuild,
+        "base_rebuild": base_rebuild_info,
         "donor_tokens_as_special": bool(donor_tokens_as_special),
         "freed_slots": len(free_ids),
         "donor_tokens_inserted": len(replacements),
