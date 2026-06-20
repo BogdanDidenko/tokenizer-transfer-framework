@@ -28,6 +28,12 @@ from .byte_level import (
     decode_byte_level,
     encode_to_byte_level,
 )
+from .bpe_insert import (
+    build_merge_ranks,
+    ensure_token_exists,
+    simulate_bpe,
+    verify_vocab_atomic,
+)
 from .donor import (
     DonorToken,
     cyrillic_predicate,
@@ -101,6 +107,11 @@ __all__ = [
     "byte_level_is_clean",
     "BYTE2UNI",
     "UNI2BYTE",
+    # BPE-guided insertion helpers
+    "build_merge_ranks",
+    "ensure_token_exists",
+    "simulate_bpe",
+    "verify_vocab_atomic",
     # loading
     "load_tokenizer",
     "detect_family",

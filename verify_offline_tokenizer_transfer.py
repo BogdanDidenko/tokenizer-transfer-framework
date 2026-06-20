@@ -121,6 +121,67 @@ else:
         assert result.info["donor_tokens_as_special"] is True, result.info
         print("special donor-token insertion: OK")
 
+        # BPE-guided insertion is the natural-language path. It must create
+        # real vocab keys and merge rows, not pin donor surfaces via
+        # added_tokens.
+        byte_vocab = {ch: i for i, ch in enumerate(ttf.BYTE2UNI.values())}
+        bpe_merges = []
+        next_id = len(byte_vocab)
+        for codepoint in range(0x4E00, 0x4E00 + 80):
+            key = bl(chr(codepoint))
+            if len(key) >= 2:
+                intermediate = key[0] + key[1]
+                if intermediate not in byte_vocab:
+                    byte_vocab[intermediate] = next_id
+                    next_id += 1
+                    bpe_merges.append((key[0], key[1]))
+            if key not in byte_vocab:
+                byte_vocab[key] = next_id
+                next_id += 1
+                if len(key) == 2:
+                    bpe_merges.append((key[0], key[1]))
+                elif len(key) >= 3:
+                    bpe_merges.append((key[:-1], key[-1]))
+
+        bpe_tok = Tokenizer(models.BPE(
+            vocab=byte_vocab,
+            merges=bpe_merges,
+            unk_token=None,
+        ))
+        bpe_tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+        bpe_tok.decoder = decoders.ByteLevel()
+        bpe_hf = PreTrainedTokenizerFast(
+            tokenizer_object=bpe_tok,
+            bos_token="<s>",
+            eos_token="</s>",
+            unk_token="<unk>",
+        )
+        bpe_base_dir = root / "bpe_base"
+        bpe_hf.save_pretrained(bpe_base_dir)
+        bpe_manifest = ttf.select_replacement_slots(str(bpe_base_dir), {"Han": 39})
+        bpe_result = ttf.adapt_tokenizer(
+            str(bpe_base_dir),
+            [" привіт", " Україна", " мовлення"],
+            bpe_manifest,
+            out_dir=root / "bpe_guided_out",
+            insertion="bpe_guided",
+        )
+        assert bpe_result.inserted >= 1, bpe_result.info
+        patched = json.loads((root / "bpe_guided_out" / "tokenizer.json").read_text())
+        added_contents = {at.get("content") for at in patched.get("added_tokens", [])}
+        for rep in bpe_result.replacements:
+            ids = bpe_result.tokenizer.encode(rep.raw_text, add_special_tokens=False)
+            assert ids == [rep.new_token_id], (rep.raw_text, ids, rep)
+            assert rep.model_token in patched["model"]["vocab"], rep
+            assert rep.raw_text not in added_contents, rep
+        assert bpe_result.info["insertion"] == "bpe_guided", bpe_result.info
+        assert bpe_result.info["bpe_tokens_inserted_total"] >= bpe_result.inserted
+        assert bpe_result.info["vocab_atomic_validation"]["ok"], bpe_result.info
+        print("BPE-guided donor-token insertion: OK (%d donor surfaces, %d BPE nodes)" % (
+            bpe_result.inserted,
+            bpe_result.info["bpe_tokens_inserted_total"],
+        ))
+
 # 8) Unsafe-surface detection for validation exclusions.
 assert ttf.is_unsafe_surface("ok")[0] is False
 assert ttf.is_unsafe_surface("a�b")[0] is True

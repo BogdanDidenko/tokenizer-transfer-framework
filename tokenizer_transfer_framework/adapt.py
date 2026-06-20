@@ -1,10 +1,13 @@
-"""``adapt_tokenizer`` — fixed-vocabulary exact raw-token replacement.
+"""``adapt_tokenizer`` — fixed-vocabulary tokenizer replacement.
 
-This is the verified byte-level BPE adaptation used in the workshop Ukrainian
-notebook: each freed slot id is reused for exactly one donor token, inserted as
-an added-token whose content is the raw donor surface. The added-token matcher
-guarantees the surface encodes to a single id without touching BPE inference,
-and merges that reference removed ids are dropped (three-component check).
+Two insertion modes are supported:
+
+* ``added_token``: each freed slot id is reused for one donor surface and pinned
+  through the tokenizer's ``added_tokens`` matcher. This is the correct workshop
+  path for atomic domain identifiers such as gene symbols.
+* ``bpe_guided``: donor surfaces are converted to byte-level vocab keys and
+  inserted through real BPE merges selected by simulating the target tokenizer's
+  current merge state. This is the Dorofeeva-style natural-language path.
 
 For SentencePiece / Unigram backends, analysis and slot selection are supported
 but patching raises :class:`NotImplementedError` — we do not fake a family the
@@ -18,6 +21,13 @@ import shutil
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
+from .bpe_insert import (
+    SlotAllocator,
+    build_merge_ranks,
+    ensure_token_exists,
+    simulate_bpe,
+    verify_vocab_atomic,
+)
 from .byte_level import encode_to_byte_level
 from .donor import DonorToken, load_donor_tokens
 from .loading import load_tokenizer
@@ -88,6 +98,7 @@ def adapt_tokenizer(
     donor_keep: Callable[[str], bool] | None = None,
     donor_scripts: Iterable[str] | None = None,
     donor_min_surface_len: int = 2,
+    insertion: str = "added_token",
     donor_tokens_as_special: bool = False,
     validate: bool = True,
 ) -> AdaptationResult:
@@ -95,9 +106,16 @@ def adapt_tokenizer(
 
     Parameters mirror the workshop notebook. ``donor_keep`` (a predicate on the
     cleaned donor surface) or ``donor_scripts`` filter the donor candidates;
-    candidates already present in the base vocab, or that the base already
-    encodes to a single id, are skipped. Donor tokens are paired with freed
-    slots in order until the slot budget is filled.
+    ``insertion="added_token"`` keeps the legacy special-token path. Candidates
+    already present in the cleaned vocab, or that the base already encodes to a
+    single id, are skipped.
+
+    ``insertion="bpe_guided"`` first removes manifest slots and cleans merges,
+    then checks donor collisions against that cleaned vocab. Donor byte-level
+    keys are inserted by simulating BPE with the current target merge ranks and
+    appending the reachable merge. New intermediate merge nodes also consume
+    freed ids, so the final number of donor replacements may be lower than the
+    raw manifest size.
 
     Set ``donor_tokens_as_special=True`` for domain vocabularies such as gene
     symbols when you want each inserted donor surface to be an added special
@@ -105,6 +123,11 @@ def adapt_tokenizer(
     still validates that every inserted donor surface encodes to its assigned
     id.
     """
+    if insertion not in {"added_token", "bpe_guided"}:
+        raise ValueError("insertion must be 'added_token' or 'bpe_guided'")
+    if insertion == "bpe_guided" and donor_tokens_as_special:
+        raise ValueError("donor_tokens_as_special is only valid with insertion='added_token'")
+
     base_loaded = load_tokenizer(base_tokenizer_or_path)
     if base_loaded.is_sentencepiece_like:
         raise NotImplementedError(
@@ -133,7 +156,6 @@ def adapt_tokenizer(
     if slot_budget == 0:
         raise ValueError("manifest contains no slots to free")
 
-    base_vocab = base_loaded.vocab
     donor_candidates = _coerce_donor_tokens(
         donor_tokenizer_or_tokens,
         donor_keep=donor_keep,
@@ -141,29 +163,7 @@ def adapt_tokenizer(
         donor_min_surface_len=donor_min_surface_len,
     )
 
-    # Keep donor tokens that are genuinely new and currently multi-token.
     teacher = base_loaded.hf
-    paired_donors: list[DonorToken] = []
-    excluded_donor: list[dict] = []
-    for cand in donor_candidates:
-        if len(paired_donors) >= slot_budget:
-            break
-        model_token = encode_to_byte_level(cand.raw_text)
-        if cand.raw_text in base_vocab or model_token in base_vocab:
-            excluded_donor.append({**cand.to_dict(), "reason": "already_in_base_vocab"})
-            continue
-        old_ids = teacher.encode(cand.raw_text, add_special_tokens=False)
-        if len(old_ids) <= 1:
-            excluded_donor.append({**cand.to_dict(), "reason": "already_single_token"})
-            continue
-        paired_donors.append(cand)
-
-    if len(paired_donors) < slot_budget:
-        raise ValueError(
-            f"Need {slot_budget} donor tokens but only {len(paired_donors)} "
-            "passed filtering. Loosen donor_scripts/donor_keep or reduce the "
-            "slot budget."
-        )
 
     out_dir = Path(out_dir)
     if out_dir.exists():
@@ -190,35 +190,154 @@ def adapt_tokenizer(
         at for at in data.get("added_tokens", [])
         if int(at.get("id", -1)) not in free_id_set
     ]
-
-    replacements: list[Replacement] = []
-    seen_contents = {at.get("content") for at in data.get("added_tokens", [])}
-    for slot, donor in zip(slots, paired_donors):
-        token_id = int(slot.old_token_id)
-        raw_text = donor.raw_text
-        model_token = encode_to_byte_level(raw_text)
-        assert raw_text not in vocab, f"donor raw token already in vocab: {raw_text!r}"
-        assert raw_text not in seen_contents, f"duplicate added-token content: {raw_text!r}"
-
-        vocab[raw_text] = token_id
-        id_to_token[token_id] = raw_text
-        data["added_tokens"].append(
-            added_token_record(raw_text, token_id, special=donor_tokens_as_special)
-        )
-        seen_contents.add(raw_text)
-        replacements.append(Replacement(
-            new_token_id=token_id,
-            old_token=removed_by_id[token_id],
-            new_token=donor.surface,
-            donor_token=donor.donor_token,
-            raw_text=raw_text,
-            model_token=model_token,
-        ))
-
-    data["model"]["vocab"] = vocab
     data["model"]["merges"] = remove_merges_touching_removed_ids(
         data["model"].get("merges", []), vocab
     )
+
+    replacements: list[Replacement] = []
+    excluded_donor: list[dict] = []
+    inserted_bpe_tokens: list[dict] = []
+
+    if insertion == "added_token":
+        seen_contents = {at.get("content") for at in data.get("added_tokens", [])}
+        paired_donors: list[DonorToken] = []
+        for cand in donor_candidates:
+            if len(paired_donors) >= slot_budget:
+                break
+            model_token = encode_to_byte_level(cand.raw_text)
+            if cand.raw_text in vocab or model_token in vocab:
+                excluded_donor.append({**cand.to_dict(), "reason": "already_in_cleaned_vocab"})
+                continue
+            old_ids = teacher.encode(cand.raw_text, add_special_tokens=False)
+            if len(old_ids) <= 1:
+                excluded_donor.append({**cand.to_dict(), "reason": "already_single_token"})
+                continue
+            paired_donors.append(cand)
+
+        if len(paired_donors) < slot_budget:
+            raise ValueError(
+                f"Need {slot_budget} donor tokens but only {len(paired_donors)} "
+                "passed filtering. Loosen donor_scripts/donor_keep or reduce the "
+                "slot budget."
+            )
+
+        for slot, donor in zip(slots, paired_donors):
+            token_id = int(slot.old_token_id)
+            raw_text = donor.raw_text
+            model_token = encode_to_byte_level(raw_text)
+            assert raw_text not in vocab, f"donor raw token already in vocab: {raw_text!r}"
+            assert raw_text not in seen_contents, f"duplicate added-token content: {raw_text!r}"
+
+            vocab[raw_text] = token_id
+            id_to_token[token_id] = raw_text
+            data["added_tokens"].append(
+                added_token_record(raw_text, token_id, special=donor_tokens_as_special)
+            )
+            seen_contents.add(raw_text)
+            replacements.append(Replacement(
+                new_token_id=token_id,
+                old_token=removed_by_id[token_id],
+                new_token=donor.surface,
+                donor_token=donor.donor_token,
+                raw_text=raw_text,
+                model_token=model_token,
+            ))
+
+    else:
+        merges = data["model"].get("merges", [])
+        merge_ranks = build_merge_ranks(merges)
+        merge_template = merges[0] if merges else ["", ""]
+        allocator = SlotAllocator(free_ids)
+        seen_model_tokens: set[str] = set()
+        ordered_donors = sorted(
+            donor_candidates,
+            key=lambda d: (len(encode_to_byte_level(d.raw_text)), int(d.donor_id)),
+        )
+
+        for donor in ordered_donors:
+            if allocator.remaining <= 0:
+                break
+            model_token = encode_to_byte_level(donor.raw_text)
+            if model_token in seen_model_tokens:
+                excluded_donor.append({**donor.to_dict(), "reason": "duplicate_model_token"})
+                continue
+            seen_model_tokens.add(model_token)
+            if donor.raw_text in vocab:
+                excluded_donor.append({**donor.to_dict(), "reason": "raw_text_in_cleaned_vocab"})
+                continue
+            if model_token in vocab:
+                excluded_donor.append({**donor.to_dict(), "reason": "already_in_cleaned_vocab"})
+                continue
+            if len(model_token) <= 1:
+                excluded_donor.append({**donor.to_dict(), "reason": "single_byte_token"})
+                continue
+            simulate_result = simulate_bpe(model_token, merge_ranks)
+            if simulate_result == [model_token]:
+                excluded_donor.append({**donor.to_dict(), "reason": "already_single_token_cleaned_bpe"})
+                continue
+
+            start_alloc = allocator.index
+            start_merges_len = len(merges)
+            added_tokens_this_donor: list[str] = []
+            added_records_this_donor: list[dict] = []
+
+            def on_add(token: str, token_id: int, intermediate: bool) -> None:
+                id_to_token[token_id] = token
+                added_tokens_this_donor.append(token)
+                added_records_this_donor.append({
+                    "token": token,
+                    "token_id": token_id,
+                    "intermediate": bool(intermediate),
+                    "for_donor": donor.surface,
+                })
+
+            try:
+                created_final, _ = ensure_token_exists(
+                    model_token,
+                    vocab,
+                    merges,
+                    merge_ranks,
+                    allocator,
+                    merge_template=merge_template,
+                    on_add=on_add,
+                )
+            except RuntimeError as exc:
+                created_final = False
+                excluded_donor.append({**donor.to_dict(), "reason": "slot_budget_exhausted",
+                                       "error": str(exc)})
+
+            if not created_final or model_token not in vocab:
+                for token in added_tokens_this_donor:
+                    token_id = vocab.pop(token, None)
+                    if token_id is not None:
+                        id_to_token.pop(int(token_id), None)
+                del merges[start_merges_len:]
+                merge_ranks = build_merge_ranks(merges)
+                allocator.index = start_alloc
+                if not any(r.get("donor_id") == donor.donor_id for r in excluded_donor[-1:]):
+                    excluded_donor.append({**donor.to_dict(), "reason": "bpe_guided_insertion_failed"})
+                continue
+
+            token_id = int(vocab[model_token])
+            inserted_bpe_tokens.extend(added_records_this_donor)
+            replacements.append(Replacement(
+                new_token_id=token_id,
+                old_token=removed_by_id[token_id],
+                new_token=donor.surface,
+                donor_token=donor.donor_token,
+                raw_text=donor.raw_text,
+                model_token=model_token,
+            ))
+
+        if allocator.remaining:
+            raise ValueError(
+                "BPE-guided insertion did not consume every freed slot "
+                f"({allocator.used} used, {allocator.remaining} remaining). "
+                "Provide more donor candidates or reduce the manifest. "
+                "Leaving unused freed ids would create holes in the model vocab."
+            )
+
+    data["model"]["vocab"] = vocab
     tokenizer_json_path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -227,11 +346,13 @@ def adapt_tokenizer(
 
     info = {
         "base_source": base_loaded.source,
-        "method": "fixed_vocab_exact_raw_token_replacement",
+        "method": f"fixed_vocab_{insertion}",
         "family": base_loaded.family,
+        "insertion": insertion,
         "donor_tokens_as_special": bool(donor_tokens_as_special),
         "freed_slots": len(free_ids),
         "donor_tokens_inserted": len(replacements),
+        "bpe_tokens_inserted_total": len(inserted_bpe_tokens),
         "donor_excluded": len(excluded_donor),
         "len_tokenizer": len(student),
         "vocab_size": getattr(student, "vocab_size", len(vocab)),
@@ -248,10 +369,17 @@ def adapt_tokenizer(
                                  "expected": rep.new_token_id, "actual": ids})
         if failures:
             raise RuntimeError(f"Single-token validation failed: {failures[:20]}")
+        if insertion == "bpe_guided":
+            atomic = verify_vocab_atomic(vocab, build_merge_ranks(data["model"].get("merges", [])))
+            info["vocab_atomic_validation"] = atomic
+            if not atomic["ok"]:
+                raise RuntimeError(f"BPE vocab atomic validation failed: {atomic['examples'][:20]}")
         info["construction_validation"] = "all donor tokens encode to a single id"
 
     (out_dir / "tokenizer_surgery_info.json").write_text(
-        json.dumps({**info, "replacements": [r.to_dict() for r in replacements]},
+        json.dumps({**info,
+                    "replacements": [r.to_dict() for r in replacements],
+                    "inserted_bpe_tokens": inserted_bpe_tokens},
                    ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
