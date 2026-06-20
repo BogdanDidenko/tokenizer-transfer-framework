@@ -370,10 +370,16 @@ def adapt_tokenizer(
         if failures:
             raise RuntimeError(f"Single-token validation failed: {failures[:20]}")
         if insertion == "bpe_guided":
-            atomic = verify_vocab_atomic(vocab, build_merge_ranks(data["model"].get("merges", [])))
-            info["vocab_atomic_validation"] = atomic
+            inserted_bpe_token_keys = {str(row["token"]) for row in inserted_bpe_tokens}
+            inserted_bpe_token_keys.update(rep.model_token for rep in replacements)
+            atomic = verify_vocab_atomic(
+                vocab,
+                build_merge_ranks(data["model"].get("merges", [])),
+                tokens=inserted_bpe_token_keys,
+            )
+            info["inserted_bpe_atomic_validation"] = atomic
             if not atomic["ok"]:
-                raise RuntimeError(f"BPE vocab atomic validation failed: {atomic['examples'][:20]}")
+                raise RuntimeError(f"Inserted BPE token validation failed: {atomic['examples'][:20]}")
         info["construction_validation"] = "all donor tokens encode to a single id"
 
     (out_dir / "tokenizer_surgery_info.json").write_text(

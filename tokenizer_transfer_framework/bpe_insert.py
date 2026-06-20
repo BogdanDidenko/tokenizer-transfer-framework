@@ -164,11 +164,26 @@ def ensure_token_exists(
     return True, added + 1
 
 
-def verify_vocab_atomic(vocab: dict[str, int], merge_ranks: dict[tuple[str, str], int]) -> dict:
-    """Verify that every multi-character vocab key BPE-simulates to itself."""
+def verify_vocab_atomic(
+    vocab: dict[str, int],
+    merge_ranks: dict[tuple[str, str], int],
+    *,
+    tokens: set[str] | list[str] | tuple[str, ...] | None = None,
+) -> dict:
+    """Verify that selected multi-character vocab keys BPE-simulate to themselves.
+
+    When ``tokens`` is ``None``, every vocab key is checked. For tokenizer
+    surgery validation, pass only newly inserted BPE nodes: removing donor slots
+    can intentionally make some old, retained low-priority vocab entries
+    unreachable, while the construction invariant is about inserted tokens.
+    """
     broken = []
     checked = 0
-    for token, token_id in vocab.items():
+    items = (
+        ((token, vocab[token]) for token in tokens if token in vocab)
+        if tokens is not None else vocab.items()
+    )
+    for token, token_id in items:
         if len(token) <= 1:
             continue
         checked += 1

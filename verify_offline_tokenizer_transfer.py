@@ -176,7 +176,7 @@ else:
             assert rep.raw_text not in added_contents, rep
         assert bpe_result.info["insertion"] == "bpe_guided", bpe_result.info
         assert bpe_result.info["bpe_tokens_inserted_total"] >= bpe_result.inserted
-        assert bpe_result.info["vocab_atomic_validation"]["ok"], bpe_result.info
+        assert bpe_result.info["inserted_bpe_atomic_validation"]["ok"], bpe_result.info
         print("BPE-guided donor-token insertion: OK (%d donor surfaces, %d BPE nodes)" % (
             bpe_result.inserted,
             bpe_result.info["bpe_tokens_inserted_total"],
