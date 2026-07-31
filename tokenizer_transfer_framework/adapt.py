@@ -284,9 +284,12 @@ def adapt_tokenizer(
     ``insertion="bpe_guided"`` first removes manifest slots and cleans merges,
     then checks donor collisions against that cleaned vocab. Donor byte-level
     keys are inserted by simulating BPE with the current target merge ranks and
-    appending the reachable merge. New intermediate merge nodes also consume
-    freed ids, so the final number of donor replacements may be lower than the
-    raw manifest size.
+    appending the reachable merge. Candidate order is preserved: tokenizer
+    inputs arrive in ascending donor-vocabulary id order after filtering, while
+    an explicitly supplied ``DonorToken`` list keeps the caller's order. The
+    vocabulary id is not interpreted as a corpus-frequency measurement. New
+    intermediate merge nodes also consume freed ids, so the final number of
+    donor replacements may be lower than the raw manifest size.
 
     Set ``donor_tokens_as_special=True`` for domain vocabularies such as gene
     symbols when you want each inserted donor surface to be an added special
@@ -438,12 +441,10 @@ def adapt_tokenizer(
                 letters=target_script_base_letters,
             )
 
-        ordered_donors = sorted(
-            donor_candidates,
-            key=lambda d: (len(encode_to_byte_level(d.raw_text)), int(d.donor_id)),
-        )
-
-        for donor in ordered_donors:
+        # Preserve the ranking established by donor loading or by the caller.
+        # Re-sorting by byte length here used to spend the fixed budget on
+        # short fragments and silently override the selected donor order.
+        for donor in donor_candidates:
             if allocator.remaining <= 0:
                 break
             model_token = encode_to_byte_level(donor.raw_text)
@@ -538,6 +539,7 @@ def adapt_tokenizer(
         "method": f"fixed_vocab_{insertion}",
         "family": base_loaded.family,
         "insertion": insertion,
+        "donor_order": "as_provided",
         "target_script_base_rebuild": target_script_base_rebuild,
         "base_rebuild": base_rebuild_info,
         "donor_tokens_as_special": bool(donor_tokens_as_special),
@@ -549,17 +551,93 @@ def adapt_tokenizer(
         "vocab_size": getattr(student, "vocab_size", len(vocab)),
         "model_vocab_entries": len(vocab),
         "merges_after": len(data["model"]["merges"]),
+        "model_ignore_merges_default": bool(
+            data["model"].get("ignore_merges", False)
+        ),
     }
 
     if validate:
-        failures = []
-        for rep in replacements:
-            ids = student.encode(rep.raw_text, add_special_tokens=False)
-            if ids != [rep.new_token_id]:
-                failures.append({"raw_text": rep.raw_text,
-                                 "expected": rep.new_token_id, "actual": ids})
-        if failures:
-            raise RuntimeError(f"Single-token validation failed: {failures[:20]}")
+        from tokenizers import Tokenizer
+
+        def operational_donor_validation(
+            backend: Tokenizer,
+            *,
+            scope: str,
+        ) -> dict:
+            failures = []
+            roundtrip_failures = []
+            for rep in replacements:
+                encoding = backend.encode(
+                    rep.raw_text,
+                    add_special_tokens=False,
+                )
+                ids = [int(token_id) for token_id in encoding.ids]
+                if ids != [rep.new_token_id]:
+                    failures.append({
+                        "raw_text": rep.raw_text,
+                        "expected": rep.new_token_id,
+                        "actual_ids": ids,
+                        "actual_tokens": list(encoding.tokens),
+                    })
+                decoded = backend.decode(ids, skip_special_tokens=False)
+                if decoded != rep.raw_text:
+                    roundtrip_failures.append({
+                        "raw_text": rep.raw_text,
+                        "actual_ids": ids,
+                        "decoded": decoded,
+                    })
+            return {
+                "scope": scope,
+                "protocol": (
+                    "full tokenizers.Tokenizer.encode(raw_surface, "
+                    "add_special_tokens=false)"
+                ),
+                "ignore_merges": bool(
+                    getattr(backend.model, "ignore_merges", False)
+                ),
+                "checked": len(replacements),
+                "broken": len(failures),
+                "roundtrip_broken": len(roundtrip_failures),
+                "ok": not failures and not roundtrip_failures,
+                "examples": failures[:20],
+                "roundtrip_examples": roundtrip_failures[:20],
+            }
+
+        default_backend = Tokenizer.from_file(str(tokenizer_json_path))
+        operational_default = operational_donor_validation(
+            default_backend,
+            scope="donor replacement raw surfaces under serialized defaults",
+        )
+        info["operational_donor_surface_validation_default"] = (
+            operational_default
+        )
+        if not operational_default["ok"]:
+            raise RuntimeError(
+                "Default operational donor validation failed: "
+                f"{operational_default['examples'][:20]}"
+            )
+
+        if hasattr(default_backend.model, "ignore_merges"):
+            strict_mode_backend = Tokenizer.from_file(
+                str(tokenizer_json_path)
+            )
+            strict_mode_backend.model.ignore_merges = False
+            operational_strict_mode = operational_donor_validation(
+                strict_mode_backend,
+                scope=(
+                    "donor replacement raw surfaces with BPE "
+                    "ignore_merges=false"
+                ),
+            )
+            info[
+                "operational_donor_surface_validation_ignore_merges_false"
+            ] = operational_strict_mode
+            if not operational_strict_mode["ok"]:
+                raise RuntimeError(
+                    "Strict-mode operational donor validation failed: "
+                    f"{operational_strict_mode['examples'][:20]}"
+                )
+
         if insertion == "bpe_guided":
             inserted_bpe_token_keys = {str(row["token"]) for row in inserted_bpe_tokens}
             inserted_bpe_token_keys.update(rep.model_token for rep in replacements)
@@ -568,10 +646,29 @@ def adapt_tokenizer(
                 build_merge_ranks(data["model"].get("merges", [])),
                 tokens=inserted_bpe_token_keys,
             )
+            atomic = {
+                **atomic,
+                "scope": (
+                    "inserted BPE nodes recorded by this construction "
+                    "(base reconstruction, prerequisites, and donor nodes)"
+                ),
+                "protocol": (
+                    "pure-Python greedy merge-graph simulation; this does "
+                    "not call Tokenizer.encode"
+                ),
+                "ignore_merges": False,
+            }
+            info["strict_inserted_graph_simulation"] = atomic
+            # Retain the historical key for report consumers, but attach the
+            # explicit protocol and scope above.
             info["inserted_bpe_atomic_validation"] = atomic
             if not atomic["ok"]:
                 raise RuntimeError(f"Inserted BPE token validation failed: {atomic['examples'][:20]}")
-        info["construction_validation"] = "all donor tokens encode to a single id"
+        info["construction_validation"] = (
+            "donor replacement raw surfaces pass the full tokenizer "
+            "pipeline under serialized defaults and with ignore_merges=false; "
+            "inserted BPE nodes separately pass strict graph simulation"
+        )
 
     (out_dir / "tokenizer_surgery_info.json").write_text(
         json.dumps({**info,

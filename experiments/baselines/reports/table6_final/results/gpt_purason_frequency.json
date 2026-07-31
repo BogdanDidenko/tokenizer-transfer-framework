@@ -1,0 +1,192 @@
+{
+  "artifact_pins": {
+    "evaluation_manifest": {
+      "path": "data/table6_recovered_v1/manifest.json",
+      "sha256": "a319db1f2b46098d42118af10fe62ecc150fcf3138b32e9b8fc13cb1bfde4b8f"
+    },
+    "tokenizer_config": {
+      "path": "configs/table6_tokenizers_final.json",
+      "sha256": "4de5bc544994d137db93f9bc2e4bb26912e05ac032e3016422287903d63d1a25"
+    },
+    "tokenizer_json": {
+      "path": "artifacts/purason/gpt_oss/leaf_frequency/tokenizer/tokenizer.json",
+      "sha256": "c5b430a6011e35f4e231b49a86f08894463f2820ce650c9cfeaff315c26c5ac7"
+    }
+  },
+  "batch_size": 256,
+  "compatibility_mode": {
+    "add_special_tokens": true,
+    "aggregation": "EN separate; EU is the micro-aggregate of ES/FR/IT/DE",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "complete": true,
+  "legacy_count_validation": null,
+  "manifest": "data/table6_recovered_v1/manifest.json",
+  "method": "Purason leaf-frequency (100M)",
+  "resolved_source": "artifacts/purason/gpt_oss/leaf_frequency/tokenizer",
+  "rows": [
+    {
+      "characters": 165394760,
+      "characters_per_token": 4.327940367361146,
+      "corpus_name": "malyuk_uk",
+      "corpus_path": "data/table6_recovered_v1/malyuk_uk.jsonl.gz",
+      "corpus_sha256": "963d7e1740b64a7d32bb2fb60ac12c3d6db2c0d92fc30f30446953da48b49370",
+      "fertility_tokens_per_whitespace_word": 1.6689365138619847,
+      "language": "uk",
+      "sentences": 100000,
+      "tokenization_seconds": 20.01821450004354,
+      "tokens": 38215582,
+      "utf8_bytes": 295948564,
+      "utf8_bytes_per_token": 7.744185709378965,
+      "words": 22898164
+    },
+    {
+      "characters": 215292156,
+      "characters_per_token": 4.689763274430549,
+      "corpus_name": "c4_en",
+      "corpus_path": "data/table6_recovered_v1/c4_en.jsonl.gz",
+      "corpus_sha256": "158ba4bad20601accad91f5322538b08cf64b31ff741a1aea579fed0302b0462",
+      "fertility_tokens_per_whitespace_word": 1.2691621687457602,
+      "language": "en",
+      "sentences": 100000,
+      "tokenization_seconds": 17.801022458123043,
+      "tokens": 45906828,
+      "utf8_bytes": 216531872,
+      "utf8_bytes_per_token": 4.716768320390161,
+      "words": 36170971
+    },
+    {
+      "characters": 367084247,
+      "characters_per_token": 3.9453255972112715,
+      "corpus_name": "c4_es",
+      "corpus_path": "data/table6_recovered_v1/c4_es.jsonl.gz",
+      "corpus_sha256": "399ac0c453f1786d973d470a571e59a81f9b4285da9fd785ffaf0d3e3c3c874d",
+      "fertility_tokens_per_whitespace_word": 1.5909384071281587,
+      "language": "es",
+      "sentences": 100000,
+      "tokenization_seconds": 33.9575608340092,
+      "tokens": 93042827,
+      "utf8_bytes": 373917305,
+      "utf8_bytes_per_token": 4.0187655196676255,
+      "words": 58482985
+    },
+    {
+      "characters": 313453278,
+      "characters_per_token": 3.761002111982478,
+      "corpus_name": "c4_fr",
+      "corpus_path": "data/table6_recovered_v1/c4_fr.jsonl.gz",
+      "corpus_sha256": "22c86bc89ee9428bbe66bac38671a864e2fd11abb8a44a1de7171a4a20747d6e",
+      "fertility_tokens_per_whitespace_word": 1.6780122207370631,
+      "language": "fr",
+      "sentences": 100000,
+      "tokenization_seconds": 29.209829207975417,
+      "tokens": 83343021,
+      "utf8_bytes": 323805163,
+      "utf8_bytes_per_token": 3.8852102925330723,
+      "words": 49667708
+    },
+    {
+      "characters": 295995091,
+      "characters_per_token": 3.5237942917633394,
+      "corpus_name": "c4_it",
+      "corpus_path": "data/table6_recovered_v1/c4_it.jsonl.gz",
+      "corpus_sha256": "4fbbd5a437614b4cd9b01df76b75329e759d9fda82096cef01865e36722ec9a2",
+      "fertility_tokens_per_whitespace_word": 1.8788956807326995,
+      "language": "it",
+      "sentences": 100000,
+      "tokenization_seconds": 28.115285041974857,
+      "tokens": 83998970,
+      "utf8_bytes": 299749481,
+      "utf8_bytes_per_token": 3.568489958864972,
+      "words": 44706564
+    },
+    {
+      "characters": 326065659,
+      "characters_per_token": 3.8164618162166404,
+      "corpus_name": "c4_de",
+      "corpus_path": "data/table6_recovered_v1/c4_de.jsonl.gz",
+      "corpus_sha256": "7db23bf08b27afce849805bf864552fa2ca9d61eb42e6a943327bd324158f2d4",
+      "fertility_tokens_per_whitespace_word": 1.8853542523507005,
+      "language": "de",
+      "sentences": 100000,
+      "tokenization_seconds": 29.1727028330788,
+      "tokens": 85436636,
+      "utf8_bytes": 331534449,
+      "utf8_bytes_per_token": 3.88047171005188,
+      "words": 45315959
+    },
+    {
+      "characters": 312267193,
+      "characters_per_token": 3.591525384584897,
+      "corpus_name": "c4_ru",
+      "corpus_path": "data/table6_recovered_v1/c4_ru.jsonl.gz",
+      "corpus_sha256": "52a59a02c80a0eed8d46f67e90b6e890f11a54f8f5ad5cbf82911c3dd8d5cc26",
+      "fertility_tokens_per_whitespace_word": 2.043012939734574,
+      "language": "ru",
+      "sentences": 100000,
+      "tokenization_seconds": 38.066141250077635,
+      "tokens": 86945562,
+      "utf8_bytes": 547088665,
+      "utf8_bytes_per_token": 6.292312711717247,
+      "words": 42557519
+    },
+    {
+      "characters": 286460141,
+      "characters_per_token": 2.907982223533517,
+      "corpus_name": "c4_bg",
+      "corpus_path": "data/table6_recovered_v1/c4_bg.jsonl.gz",
+      "corpus_sha256": "0ea8bd54d8a2b4548526039802810a5a60b34acdc08ca0491287703a462d836a",
+      "fertility_tokens_per_whitespace_word": 2.2073582525311526,
+      "language": "bg",
+      "sentences": 100000,
+      "tokenization_seconds": 37.49927058303729,
+      "tokens": 98508216,
+      "utf8_bytes": 497281879,
+      "utf8_bytes_per_token": 5.048125924846715,
+      "words": 44627199
+    },
+    {
+      "characters": 310808432,
+      "characters_per_token": 2.689444617755661,
+      "corpus_name": "c4_be",
+      "corpus_path": "data/table6_recovered_v1/c4_be.jsonl.gz",
+      "corpus_sha256": "1cae239acdc60600917f7d35e419a9bca7f08d0962253888eb25bcb090ceaad0",
+      "fertility_tokens_per_whitespace_word": 2.6780131319150446,
+      "language": "be",
+      "sentences": 100000,
+      "tokenization_seconds": 41.668799499981105,
+      "tokens": 115566028,
+      "utf8_bytes": 551978199,
+      "utf8_bytes_per_token": 4.776301552909649,
+      "words": 43153645
+    },
+    {
+      "characters": 13929042,
+      "characters_per_token": 2.3818467199304516,
+      "corpus_name": "crh_cyrillic",
+      "corpus_path": "data/table6_recovered_v1/crh_cyrillic.jsonl.gz",
+      "corpus_sha256": "f6e86ae971fffa2bca9bd8f9c7183bd24e37827cd6202ccd57c95eff565835ee",
+      "fertility_tokens_per_whitespace_word": 3.1301875168271636,
+      "language": "crh",
+      "sentences": 94,
+      "tokenization_seconds": 1.9438500418327749,
+      "tokens": 5848001,
+      "utf8_bytes": 25344900,
+      "utf8_bytes_per_token": 4.333942487355936,
+      "words": 1868259
+    }
+  ],
+  "schema_version": 1,
+  "software": {
+    "python": "3.14.0",
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "source": "artifacts/purason/gpt_oss/leaf_frequency/tokenizer",
+  "suite": "table6-recovered-v1",
+  "target": "gpt_oss",
+  "tokenizer": "gpt_purason_frequency",
+  "tokenizer_config": "configs/table6_tokenizers_final.json",
+  "total_tokenization_seconds": 277.45267625013366,
+  "wall_seconds_this_invocation": 277.5990195001941
+}

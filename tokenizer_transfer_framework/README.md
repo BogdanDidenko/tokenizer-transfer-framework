@@ -101,7 +101,7 @@ manifest = select_replacement_slots(base, "all_non_latin")
 save_manifest(manifest, "workshop_selection")
 print("freed slots:", manifest.slot_budget, manifest.selected_script_counts)
 
-# Cyrillic donor tokens from Lapa, ordered by donor frequency.
+# Cyrillic donor tokens from Lapa, filtered by script and kept in donor-vocab order.
 donor_tokens = load_donor_tokens(donor, keep=cyrillic_predicate, min_surface_len=2)
 
 result = adapt_tokenizer(
@@ -162,6 +162,12 @@ You can also pass a donor tokenizer id or path directly to `adapt_tokenizer`
 `tokenizer_surgery_info.json` describing every replacement. The `save_*` helpers
 emit CSV and JSON for the analysis report, the slot manifest, and the validation
 table (including the explicit list of excluded unsafe-byte tokens).
+For BPE-guided insertion, `tokenizer_surgery_info.json` keeps validation scopes
+separate: full-pipeline donor-surface checks under serialized defaults and with
+`ignore_merges=false`, plus a strict pure-Python merge-graph simulation over
+inserted BPE nodes. The graph-simulation field explicitly states that it does
+not call `Tokenizer.encode`; full-vocabulary retained-entry audits remain a
+separate experiment-level responsibility.
 
 ## Smoke test
 

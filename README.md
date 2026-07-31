@@ -6,6 +6,32 @@ the workshop notebooks so you can analyze a tokenizer, free low-priority slots,
 fill them with donor tokens from another tokenizer, and confirm that every
 inserted token encodes to exactly one id.
 
+## TokShop 2026 reproducibility release
+
+The repository contains the paper-facing pipeline for
+*Writing-System-Level Tokenizer Adaptation for Byte-Level BPE* in
+`experiments/baselines`: pinned source revisions, construction and evaluation
+code, canonical raw counts, reachability/ID audits, and 35 regression tests.
+Serialized tokenizer artifacts are distributed as the checksummed GitHub
+release asset declared in `experiments/baselines/release-manifest.json`;
+source corpora are reconstructed from pinned upstream dataset revisions rather
+than redistributed.
+
+Quick verification after cloning:
+
+```bash
+cd experiments/baselines
+python -m src.fetch_release_assets
+python -m venv ../../.venv
+../../.venv/bin/pip install -r requirements.txt
+../../.venv/bin/pip install -e ../..
+PYTHONPATH=../..:. ../../.venv/bin/python -m unittest discover -s tests -v
+```
+
+See `experiments/baselines/README.md` for corpus reconstruction, baseline
+entry points, strict-versus-operational reachability definitions, and the
+commands that regenerate Tables 1--7.
+
 The vocabulary size stays constant, so the embedding matrix and output head are
 untouched and the adapted tokenizer stays compatible with the original model
 architecture. Embedding initialization and continued training (for example with
@@ -113,7 +139,7 @@ manifest = select_replacement_slots(base, "all_non_latin")
 save_manifest(manifest, "workshop_selection")
 print("freed slots:", manifest.slot_budget, manifest.selected_script_counts)
 
-# Cyrillic donor tokens from Lapa, ordered by donor frequency.
+# Cyrillic donor tokens from Lapa, filtered by script and kept in donor-vocab order.
 donor_tokens = load_donor_tokens(donor, keep=cyrillic_predicate, min_surface_len=2)
 
 result = adapt_tokenizer(
@@ -174,6 +200,12 @@ You can also pass a donor tokenizer id or path directly to `adapt_tokenizer`
 `tokenizer_surgery_info.json` describing every replacement. The `save_*` helpers
 emit CSV and JSON for the analysis report, the slot manifest, and the validation
 table (including the explicit list of excluded unsafe-byte tokens).
+For BPE-guided insertion, `tokenizer_surgery_info.json` keeps validation scopes
+separate: full-pipeline donor-surface checks under serialized defaults and with
+`ignore_merges=false`, plus a strict pure-Python merge-graph simulation over
+inserted BPE nodes. The graph-simulation field explicitly states that it does
+not call `Tokenizer.encode`; full-vocabulary retained-entry audits remain a
+separate experiment-level responsibility.
 
 ## Smoke test
 

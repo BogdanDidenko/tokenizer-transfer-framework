@@ -1,0 +1,44 @@
+{
+  "corpus": {
+    "characters": 310808432,
+    "path": "c4_be.jsonl.gz",
+    "rows": 100000,
+    "sha256": "1cae239acdc60600917f7d35e419a9bca7f08d0962253888eb25bcb090ceaad0",
+    "text_sequence_sha256": "5ffbf26d0bd62ad45fa206433cac244f837a6573fd628cc14322087205f5be7e",
+    "utf8_bytes": 551978199,
+    "words": 43153645
+  },
+  "label": "be",
+  "name": "c4_be",
+  "recovery_validation": {
+    "expected_rows": 100000,
+    "expected_text_sequence_sha256": "5ffbf26d0bd62ad45fa206433cac244f837a6573fd628cc14322087205f5be7e",
+    "expected_words": 43153645,
+    "rows_match": true,
+    "text_sequence_sha256_match": true,
+    "words_match": true
+  },
+  "sampling": {
+    "buffer_size": 100000,
+    "order": [
+      "load_dataset(revision=..., split='train', streaming=True)",
+      "apply the dataset-specific filter, if any",
+      "shuffle(buffer_size=100000, seed=42)",
+      "take(size)"
+    ],
+    "seed": 42,
+    "split": "train",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "schema_version": 1,
+  "software": {
+    "datasets": "4.5.0"
+  },
+  "source": {
+    "config": "be",
+    "repo": "allenai/c4",
+    "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "text_field": "text"
+  },
+  "suite": "table6-recovered-v1"
+}

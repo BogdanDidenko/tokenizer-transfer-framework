@@ -1,0 +1,34 @@
+{
+  "description": "Target-native Ukrainian byte-level BPE merge-prefix transfer without target-guided split repair.",
+  "runtime": {
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "schema_version": 1,
+  "tokenizers": [
+    {
+      "label": "nemotron_direct_merge_true",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=true)",
+      "source": "artifacts/direct_merge_transfer/nemotron/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_direct_merge_false",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=false)",
+      "source": "artifacts/direct_merge_transfer/nemotron/tokenizer_ignore_merges_false",
+      "target": "nemotron"
+    },
+    {
+      "label": "gpt_direct_merge_true",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=true)",
+      "source": "artifacts/direct_merge_transfer/gpt_oss/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_direct_merge_false",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=false)",
+      "source": "artifacts/direct_merge_transfer/gpt_oss/tokenizer_ignore_merges_false",
+      "target": "gpt_oss"
+    }
+  ]
+}

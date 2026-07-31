@@ -1,0 +1,1088 @@
+{
+  "definition": "A valid UTF-8 isolated surface is rescued when full Tokenizer.encode emits its assigned single ID with ignore_merges=true but not with ignore_merges=false.",
+  "reports": [
+    {
+      "all_inserted_operational": {
+        "both_fail": 0,
+        "both_pass": 23614,
+        "checked_valid_utf8_surfaces": 28126,
+        "decode_excluded_invalid_utf8": 8,
+        "examples": [
+          {
+            "expected_id": 1315,
+            "false_ids": [
+              1696,
+              1130,
+              44816,
+              76059
+            ],
+            "surface": " трубопров",
+            "true_ids": [
+              1315
+            ]
+          },
+          {
+            "expected_id": 1323,
+            "false_ids": [
+              1696,
+              1128,
+              130373,
+              105365,
+              130651
+            ],
+            "surface": " резервного",
+            "true_ids": [
+              1323
+            ]
+          },
+          {
+            "expected_id": 1396,
+            "false_ids": [
+              1696,
+              1129,
+              128934,
+              74021
+            ],
+            "surface": " статистичних",
+            "true_ids": [
+              1396
+            ]
+          },
+          {
+            "expected_id": 1570,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              130611,
+              91641
+            ],
+            "surface": " розміщена",
+            "true_ids": [
+              1570
+            ]
+          },
+          {
+            "expected_id": 1705,
+            "false_ids": [
+              1696,
+              1129,
+              130458,
+              125938
+            ],
+            "surface": " стінами",
+            "true_ids": [
+              1705
+            ]
+          },
+          {
+            "expected_id": 1732,
+            "false_ids": [
+              1696,
+              1135,
+              129428,
+              127115
+            ],
+            "surface": " чутливості",
+            "true_ids": [
+              1732
+            ]
+          },
+          {
+            "expected_id": 1835,
+            "false_ids": [
+              1696,
+              1130,
+              127749,
+              128672
+            ],
+            "surface": " таборі",
+            "true_ids": [
+              1835
+            ]
+          },
+          {
+            "expected_id": 1886,
+            "false_ids": [
+              1696,
+              1131,
+              131007,
+              128223,
+              130827
+            ],
+            "surface": " ухвалила",
+            "true_ids": [
+              1886
+            ]
+          },
+          {
+            "expected_id": 2086,
+            "false_ids": [
+              1696,
+              1128,
+              104129,
+              130835
+            ],
+            "surface": " рядки",
+            "true_ids": [
+              2086
+            ]
+          },
+          {
+            "expected_id": 2191,
+            "false_ids": [
+              1696,
+              1150,
+              112542,
+              126621
+            ],
+            "surface": " історична",
+            "true_ids": [
+              2191
+            ]
+          },
+          {
+            "expected_id": 2242,
+            "false_ids": [
+              1696,
+              1132,
+              130917,
+              130274,
+              126416
+            ],
+            "surface": " формулювання",
+            "true_ids": [
+              2242
+            ]
+          },
+          {
+            "expected_id": 2752,
+            "false_ids": [
+              1696,
+              1129,
+              131071,
+              129104,
+              129887
+            ],
+            "surface": " соціальному",
+            "true_ids": [
+              2752
+            ]
+          },
+          {
+            "expected_id": 2895,
+            "false_ids": [
+              1696,
+              1135,
+              130953,
+              130276
+            ],
+            "surface": " черга",
+            "true_ids": [
+              2895
+            ]
+          },
+          {
+            "expected_id": 2896,
+            "false_ids": [
+              1696,
+              1129,
+              87696
+            ],
+            "surface": " скер",
+            "true_ids": [
+              2896
+            ]
+          },
+          {
+            "expected_id": 3032,
+            "false_ids": [
+              1696,
+              1128,
+              130873,
+              73201
+            ],
+            "surface": " рівноправ",
+            "true_ids": [
+              3032
+            ]
+          },
+          {
+            "expected_id": 3116,
+            "false_ids": [
+              1696,
+              1128,
+              131049,
+              128709
+            ],
+            "surface": " рубе",
+            "true_ids": [
+              3116
+            ]
+          },
+          {
+            "expected_id": 3447,
+            "false_ids": [
+              1696,
+              1129,
+              117852,
+              131007
+            ],
+            "surface": " силах",
+            "true_ids": [
+              3447
+            ]
+          },
+          {
+            "expected_id": 3521,
+            "false_ids": [
+              1696,
+              1130,
+              131051,
+              109657
+            ],
+            "surface": " теорій",
+            "true_ids": [
+              3521
+            ]
+          },
+          {
+            "expected_id": 3781,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              112547
+            ],
+            "surface": " розпису",
+            "true_ids": [
+              3781
+            ]
+          },
+          {
+            "expected_id": 3784,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              125380
+            ],
+            "surface": " розбира",
+            "true_ids": [
+              3784
+            ]
+          }
+        ],
+        "false_roundtrip_broken": 0,
+        "harmed_by_true": 0,
+        "ignore_merges_false_broken": 4512,
+        "ignore_merges_false_passed": 23614,
+        "ignore_merges_true_broken": 0,
+        "ignore_merges_true_passed": 28126,
+        "rescue_fraction_of_checked": 0.1604209628102112,
+        "rescue_fraction_of_false_failures": 1.0,
+        "rescued_by_true": 4512,
+        "true_roundtrip_broken": 0
+      },
+      "inserted_manifest": "./artifacts/direct_merge_transfer/nemotron/tokenizer/tokenizer_surgery_info.json",
+      "inserted_manifest_sha256": "06bb8e708506c2eda1da0c22ffb4d865829e9d476a6442231186e5febe0557f8",
+      "inserted_nodes": 28134,
+      "strict_broken_fraction": 0.1604108907371863,
+      "strict_broken_inserted": 4513,
+      "strict_broken_subset_operational": {
+        "both_fail": 0,
+        "both_pass": 0,
+        "checked_valid_utf8_surfaces": 4512,
+        "decode_excluded_invalid_utf8": 1,
+        "examples": [
+          {
+            "expected_id": 1315,
+            "false_ids": [
+              1696,
+              1130,
+              44816,
+              76059
+            ],
+            "surface": " трубопров",
+            "true_ids": [
+              1315
+            ]
+          },
+          {
+            "expected_id": 1323,
+            "false_ids": [
+              1696,
+              1128,
+              130373,
+              105365,
+              130651
+            ],
+            "surface": " резервного",
+            "true_ids": [
+              1323
+            ]
+          },
+          {
+            "expected_id": 1396,
+            "false_ids": [
+              1696,
+              1129,
+              128934,
+              74021
+            ],
+            "surface": " статистичних",
+            "true_ids": [
+              1396
+            ]
+          },
+          {
+            "expected_id": 1570,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              130611,
+              91641
+            ],
+            "surface": " розміщена",
+            "true_ids": [
+              1570
+            ]
+          },
+          {
+            "expected_id": 1705,
+            "false_ids": [
+              1696,
+              1129,
+              130458,
+              125938
+            ],
+            "surface": " стінами",
+            "true_ids": [
+              1705
+            ]
+          },
+          {
+            "expected_id": 1732,
+            "false_ids": [
+              1696,
+              1135,
+              129428,
+              127115
+            ],
+            "surface": " чутливості",
+            "true_ids": [
+              1732
+            ]
+          },
+          {
+            "expected_id": 1835,
+            "false_ids": [
+              1696,
+              1130,
+              127749,
+              128672
+            ],
+            "surface": " таборі",
+            "true_ids": [
+              1835
+            ]
+          },
+          {
+            "expected_id": 1886,
+            "false_ids": [
+              1696,
+              1131,
+              131007,
+              128223,
+              130827
+            ],
+            "surface": " ухвалила",
+            "true_ids": [
+              1886
+            ]
+          },
+          {
+            "expected_id": 2086,
+            "false_ids": [
+              1696,
+              1128,
+              104129,
+              130835
+            ],
+            "surface": " рядки",
+            "true_ids": [
+              2086
+            ]
+          },
+          {
+            "expected_id": 2191,
+            "false_ids": [
+              1696,
+              1150,
+              112542,
+              126621
+            ],
+            "surface": " історична",
+            "true_ids": [
+              2191
+            ]
+          },
+          {
+            "expected_id": 2242,
+            "false_ids": [
+              1696,
+              1132,
+              130917,
+              130274,
+              126416
+            ],
+            "surface": " формулювання",
+            "true_ids": [
+              2242
+            ]
+          },
+          {
+            "expected_id": 2752,
+            "false_ids": [
+              1696,
+              1129,
+              131071,
+              129104,
+              129887
+            ],
+            "surface": " соціальному",
+            "true_ids": [
+              2752
+            ]
+          },
+          {
+            "expected_id": 2895,
+            "false_ids": [
+              1696,
+              1135,
+              130953,
+              130276
+            ],
+            "surface": " черга",
+            "true_ids": [
+              2895
+            ]
+          },
+          {
+            "expected_id": 2896,
+            "false_ids": [
+              1696,
+              1129,
+              87696
+            ],
+            "surface": " скер",
+            "true_ids": [
+              2896
+            ]
+          },
+          {
+            "expected_id": 3032,
+            "false_ids": [
+              1696,
+              1128,
+              130873,
+              73201
+            ],
+            "surface": " рівноправ",
+            "true_ids": [
+              3032
+            ]
+          },
+          {
+            "expected_id": 3116,
+            "false_ids": [
+              1696,
+              1128,
+              131049,
+              128709
+            ],
+            "surface": " рубе",
+            "true_ids": [
+              3116
+            ]
+          },
+          {
+            "expected_id": 3447,
+            "false_ids": [
+              1696,
+              1129,
+              117852,
+              131007
+            ],
+            "surface": " силах",
+            "true_ids": [
+              3447
+            ]
+          },
+          {
+            "expected_id": 3521,
+            "false_ids": [
+              1696,
+              1130,
+              131051,
+              109657
+            ],
+            "surface": " теорій",
+            "true_ids": [
+              3521
+            ]
+          },
+          {
+            "expected_id": 3781,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              112547
+            ],
+            "surface": " розпису",
+            "true_ids": [
+              3781
+            ]
+          },
+          {
+            "expected_id": 3784,
+            "false_ids": [
+              1696,
+              1128,
+              130568,
+              125380
+            ],
+            "surface": " розбира",
+            "true_ids": [
+              3784
+            ]
+          }
+        ],
+        "false_roundtrip_broken": 0,
+        "harmed_by_true": 0,
+        "ignore_merges_false_broken": 4512,
+        "ignore_merges_false_passed": 0,
+        "ignore_merges_true_broken": 0,
+        "ignore_merges_true_passed": 4512,
+        "rescue_fraction_of_checked": 1.0,
+        "rescue_fraction_of_false_failures": 1.0,
+        "rescued_by_true": 4512,
+        "true_roundtrip_broken": 0
+      },
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/nemotron/tokenizer/tokenizer.json",
+      "tokenizer_json_sha256": "cd14ad5cf6c9ec8228ce90838e8fbfacb07323d15224363f82f46d5c50b5bd5c"
+    },
+    {
+      "all_inserted_operational": {
+        "both_fail": 0,
+        "both_pass": 45283,
+        "checked_valid_utf8_surfaces": 45387,
+        "decode_excluded_invalid_utf8": 11,
+        "examples": [
+          {
+            "expected_id": 6470,
+            "false_ids": [
+              2301,
+              239,
+              181901
+            ],
+            "surface": " ґату",
+            "true_ids": [
+              6470
+            ]
+          },
+          {
+            "expected_id": 9557,
+            "false_ids": [
+              75,
+              3053
+            ],
+            "surface": "loud",
+            "true_ids": [
+              9557
+            ]
+          },
+          {
+            "expected_id": 12124,
+            "false_ids": [
+              49809,
+              222
+            ],
+            "surface": " ─",
+            "true_ids": [
+              12124
+            ]
+          },
+          {
+            "expected_id": 25297,
+            "false_ids": [
+              4570,
+              117889
+            ],
+            "surface": " incognito",
+            "true_ids": [
+              25297
+            ]
+          },
+          {
+            "expected_id": 28495,
+            "false_ids": [
+              159786,
+              102046
+            ],
+            "surface": " Yingluck",
+            "true_ids": [
+              28495
+            ]
+          },
+          {
+            "expected_id": 33446,
+            "false_ids": [
+              289,
+              102046
+            ],
+            "surface": "ingluck",
+            "true_ids": [
+              33446
+            ]
+          },
+          {
+            "expected_id": 48983,
+            "false_ids": [
+              81,
+              1246
+            ],
+            "surface": "rator",
+            "true_ids": [
+              48983
+            ]
+          },
+          {
+            "expected_id": 50488,
+            "false_ids": [
+              148812,
+              771
+            ],
+            "surface": " ____________",
+            "true_ids": [
+              50488
+            ]
+          },
+          {
+            "expected_id": 50664,
+            "false_ids": [
+              71,
+              15231,
+              76
+            ],
+            "surface": "hcmpm",
+            "true_ids": [
+              50664
+            ]
+          },
+          {
+            "expected_id": 54300,
+            "false_ids": [
+              66987,
+              53
+            ],
+            "surface": " ICTV",
+            "true_ids": [
+              54300
+            ]
+          },
+          {
+            "expected_id": 54530,
+            "false_ids": [
+              2301,
+              239,
+              199064
+            ],
+            "surface": " ґей",
+            "true_ids": [
+              54530
+            ]
+          },
+          {
+            "expected_id": 55892,
+            "false_ids": [
+              72,
+              13990
+            ],
+            "surface": "iagra",
+            "true_ids": [
+              55892
+            ]
+          },
+          {
+            "expected_id": 57721,
+            "false_ids": [
+              6422,
+              9222
+            ],
+            "surface": "Bratz",
+            "true_ids": [
+              57721
+            ]
+          },
+          {
+            "expected_id": 58272,
+            "false_ids": [
+              3212,
+              266
+            ],
+            "surface": "ociat",
+            "true_ids": [
+              58272
+            ]
+          },
+          {
+            "expected_id": 59294,
+            "false_ids": [
+              353,
+              2422,
+              2808,
+              13916,
+              2873
+            ],
+            "surface": " Tyeptyayeva",
+            "true_ids": [
+              59294
+            ]
+          },
+          {
+            "expected_id": 59300,
+            "false_ids": [
+              42,
+              110617
+            ],
+            "surface": "Kargon",
+            "true_ids": [
+              59300
+            ]
+          },
+          {
+            "expected_id": 59301,
+            "false_ids": [
+              115797,
+              7291
+            ],
+            "surface": "HZnb",
+            "true_ids": [
+              59301
+            ]
+          },
+          {
+            "expected_id": 59387,
+            "false_ids": [
+              353,
+              2422,
+              2808,
+              356
+            ],
+            "surface": " Tyeptyay",
+            "true_ids": [
+              59387
+            ]
+          },
+          {
+            "expected_id": 59404,
+            "false_ids": [
+              68,
+              2808,
+              356
+            ],
+            "surface": "eptyay",
+            "true_ids": [
+              59404
+            ]
+          },
+          {
+            "expected_id": 60734,
+            "false_ids": [
+              115797,
+              77
+            ],
+            "surface": "HZn",
+            "true_ids": [
+              60734
+            ]
+          }
+        ],
+        "false_roundtrip_broken": 0,
+        "harmed_by_true": 0,
+        "ignore_merges_false_broken": 104,
+        "ignore_merges_false_passed": 45283,
+        "ignore_merges_true_broken": 0,
+        "ignore_merges_true_passed": 45387,
+        "rescue_fraction_of_checked": 0.002291405027871417,
+        "rescue_fraction_of_false_failures": 1.0,
+        "rescued_by_true": 104,
+        "true_roundtrip_broken": 0
+      },
+      "inserted_manifest": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer/tokenizer_surgery_info.json",
+      "inserted_manifest_sha256": "b8babbd201142ac149ce8d43901bd25bcb58dce579e7d234aafe735288376815",
+      "inserted_nodes": 45398,
+      "strict_broken_fraction": 0.002290849817172563,
+      "strict_broken_inserted": 104,
+      "strict_broken_subset_operational": {
+        "both_fail": 0,
+        "both_pass": 0,
+        "checked_valid_utf8_surfaces": 104,
+        "decode_excluded_invalid_utf8": 0,
+        "examples": [
+          {
+            "expected_id": 6470,
+            "false_ids": [
+              2301,
+              239,
+              181901
+            ],
+            "surface": " ґату",
+            "true_ids": [
+              6470
+            ]
+          },
+          {
+            "expected_id": 9557,
+            "false_ids": [
+              75,
+              3053
+            ],
+            "surface": "loud",
+            "true_ids": [
+              9557
+            ]
+          },
+          {
+            "expected_id": 12124,
+            "false_ids": [
+              49809,
+              222
+            ],
+            "surface": " ─",
+            "true_ids": [
+              12124
+            ]
+          },
+          {
+            "expected_id": 25297,
+            "false_ids": [
+              4570,
+              117889
+            ],
+            "surface": " incognito",
+            "true_ids": [
+              25297
+            ]
+          },
+          {
+            "expected_id": 28495,
+            "false_ids": [
+              159786,
+              102046
+            ],
+            "surface": " Yingluck",
+            "true_ids": [
+              28495
+            ]
+          },
+          {
+            "expected_id": 33446,
+            "false_ids": [
+              289,
+              102046
+            ],
+            "surface": "ingluck",
+            "true_ids": [
+              33446
+            ]
+          },
+          {
+            "expected_id": 48983,
+            "false_ids": [
+              81,
+              1246
+            ],
+            "surface": "rator",
+            "true_ids": [
+              48983
+            ]
+          },
+          {
+            "expected_id": 50488,
+            "false_ids": [
+              148812,
+              771
+            ],
+            "surface": " ____________",
+            "true_ids": [
+              50488
+            ]
+          },
+          {
+            "expected_id": 50664,
+            "false_ids": [
+              71,
+              15231,
+              76
+            ],
+            "surface": "hcmpm",
+            "true_ids": [
+              50664
+            ]
+          },
+          {
+            "expected_id": 54300,
+            "false_ids": [
+              66987,
+              53
+            ],
+            "surface": " ICTV",
+            "true_ids": [
+              54300
+            ]
+          },
+          {
+            "expected_id": 54530,
+            "false_ids": [
+              2301,
+              239,
+              199064
+            ],
+            "surface": " ґей",
+            "true_ids": [
+              54530
+            ]
+          },
+          {
+            "expected_id": 55892,
+            "false_ids": [
+              72,
+              13990
+            ],
+            "surface": "iagra",
+            "true_ids": [
+              55892
+            ]
+          },
+          {
+            "expected_id": 57721,
+            "false_ids": [
+              6422,
+              9222
+            ],
+            "surface": "Bratz",
+            "true_ids": [
+              57721
+            ]
+          },
+          {
+            "expected_id": 58272,
+            "false_ids": [
+              3212,
+              266
+            ],
+            "surface": "ociat",
+            "true_ids": [
+              58272
+            ]
+          },
+          {
+            "expected_id": 59294,
+            "false_ids": [
+              353,
+              2422,
+              2808,
+              13916,
+              2873
+            ],
+            "surface": " Tyeptyayeva",
+            "true_ids": [
+              59294
+            ]
+          },
+          {
+            "expected_id": 59300,
+            "false_ids": [
+              42,
+              110617
+            ],
+            "surface": "Kargon",
+            "true_ids": [
+              59300
+            ]
+          },
+          {
+            "expected_id": 59301,
+            "false_ids": [
+              115797,
+              7291
+            ],
+            "surface": "HZnb",
+            "true_ids": [
+              59301
+            ]
+          },
+          {
+            "expected_id": 59387,
+            "false_ids": [
+              353,
+              2422,
+              2808,
+              356
+            ],
+            "surface": " Tyeptyay",
+            "true_ids": [
+              59387
+            ]
+          },
+          {
+            "expected_id": 59404,
+            "false_ids": [
+              68,
+              2808,
+              356
+            ],
+            "surface": "eptyay",
+            "true_ids": [
+              59404
+            ]
+          },
+          {
+            "expected_id": 60734,
+            "false_ids": [
+              115797,
+              77
+            ],
+            "surface": "HZn",
+            "true_ids": [
+              60734
+            ]
+          }
+        ],
+        "false_roundtrip_broken": 0,
+        "harmed_by_true": 0,
+        "ignore_merges_false_broken": 104,
+        "ignore_merges_false_passed": 0,
+        "ignore_merges_true_broken": 0,
+        "ignore_merges_true_passed": 104,
+        "rescue_fraction_of_checked": 1.0,
+        "rescue_fraction_of_false_failures": 1.0,
+        "rescued_by_true": 104,
+        "true_roundtrip_broken": 0
+      },
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer/tokenizer.json",
+      "tokenizer_json_sha256": "48367fe7ffa298789a71ae623d035813785afc1ff0bfd01b31a2b4ff4c08c594"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.0",
+    "tokenizers": "0.22.1"
+  },
+  "schema_version": 1
+}

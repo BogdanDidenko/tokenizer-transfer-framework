@@ -1,0 +1,17 @@
+{
+  "all_nonselected_rows_keep_original_ids": true,
+  "all_vocab_ids_unique": true,
+  "constraint_match": true,
+  "corpus": "./data/table6_recovered_v1/malyuk_uk.jsonl.gz",
+  "exact_initialization_parity": true,
+  "final_model_vocab_entries": 131072,
+  "inserted_runtime_tokens": 28134,
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "original_model_vocab_entries": 131072,
+  "pieces_checked": 500,
+  "retained_base_rows": 102938,
+  "schema_version": 1,
+  "spec": "./artifacts/adaptbpe_donor_id_fixed/nemotron/runtime.json",
+  "target": "nemotron"
+}

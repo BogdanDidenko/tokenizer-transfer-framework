@@ -1,0 +1,115 @@
+{
+  "donor": {
+    "minimum_surface_length": 2,
+    "repo_id": "lapa-llm/tokenizer",
+    "revision": "45fc51f3a663dad16b15c13eb1da47951d9a54b5",
+    "tokenizer_file": "uk_tokenizer.json"
+  },
+  "evaluation": {
+    "flores_url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "languages": {
+      "be": "bel_Cyrl",
+      "bg": "bul_Cyrl",
+      "crh": "crh_Latn",
+      "de": "deu_Latn",
+      "en": "eng_Latn",
+      "es": "spa_Latn",
+      "fr": "fra_Latn",
+      "it": "ita_Latn",
+      "ru": "rus_Cyrl",
+      "uk": "ukr_Cyrl"
+    },
+    "splits": [
+      "dev",
+      "devtest"
+    ]
+  },
+  "global_removal_modes": [
+    "global_last_id",
+    "cyrillic_reset_plus_global_last_id",
+    "script_aware_target_reset"
+  ],
+  "multilingual_training_corpus": {
+    "de": {
+      "characters": 10000000,
+      "config": "20231101.de",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "en": {
+      "characters": 10000000,
+      "config": "20231101.en",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "es": {
+      "characters": 10000000,
+      "config": "20231101.es",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "fr": {
+      "characters": 10000000,
+      "config": "20231101.fr",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "it": {
+      "characters": 10000000,
+      "config": "20231101.it",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "uk": {
+      "characters": 50000000,
+      "repo_id": "Goader/hplt-uk-100k",
+      "revision": "949b08d102767ca2039786dea1a538ac0179a092",
+      "split": "train",
+      "text_column": "text"
+    }
+  },
+  "schema_version": 1,
+  "targets": {
+    "gpt_oss": {
+      "base_repo_id": "openai/gpt-oss-20b",
+      "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "paper_artifact_repo_id": "transhumanist-already-exists/DOROFEEVA-gpt-oss-tokenizer",
+      "paper_artifact_revision": "18dbdecf60c9566fa2a2b591a2cdcc115a275ac2",
+      "script_aware_protected_scripts": [
+        "Latin",
+        "Greek",
+        "Georgian"
+      ],
+      "slot_budget": 45398
+    },
+    "nemotron": {
+      "base_repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+      "base_revision": "97ab8012882a655dc38df4fee47422aca9caca07",
+      "paper_artifact_repo_id": "transhumanist-already-exists/karpotron-tokenizer",
+      "paper_artifact_revision": "c8431f14a8822d3b3c5937b70a56ff662457709f",
+      "script_aware_protected_scripts": [
+        "Latin",
+        "Greek"
+      ],
+      "slot_budget": 28134
+    }
+  },
+  "training_corpus": {
+    "pilot_character_budget": 5000000,
+    "production_character_budget": 100000000,
+    "repo_id": "Goader/hplt-uk-100k",
+    "revision": "949b08d102767ca2039786dea1a538ac0179a092",
+    "split": "train",
+    "text_column": "text"
+  }
+}

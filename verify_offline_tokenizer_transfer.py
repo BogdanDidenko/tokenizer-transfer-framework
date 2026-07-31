@@ -37,6 +37,8 @@ print("script classification: OK")
 assert ttf.donor_marker_to_raw_space("▁привіт") == " привіт"
 toks = ttf.load_donor_tokens(["BRCA1", "TP53", "x"], keep=ttf.make_script_predicate({"Latin"}), min_surface_len=2)
 assert [t.surface for t in toks] == ["BRCA1", "TP53"], toks
+boundary_toks = ttf.load_donor_tokens({"на": 10, "▁на": 11}, min_surface_len=2)
+assert [t.raw_text for t in boundary_toks] == ["на", " на"], boundary_toks
 print("donor loading: OK (%d kept)" % len(toks))
 
 # 6) analyze + select on a tiny synthetic byte-level BPE tokenizer.json (no network).
@@ -175,8 +177,23 @@ else:
             assert rep.model_token in patched["model"]["vocab"], rep
             assert rep.raw_text not in added_contents, rep
         assert bpe_result.info["insertion"] == "bpe_guided", bpe_result.info
+        assert bpe_result.info["donor_order"] == "as_provided", bpe_result.info
+        assert bpe_result.replacements[0].raw_text == "привіт", bpe_result.replacements
         assert bpe_result.info["bpe_tokens_inserted_total"] >= bpe_result.inserted
         assert bpe_result.info["inserted_bpe_atomic_validation"]["ok"], bpe_result.info
+        assert bpe_result.info[
+            "operational_donor_surface_validation_default"
+        ]["ok"], bpe_result.info
+        assert bpe_result.info[
+            "operational_donor_surface_validation_ignore_merges_false"
+        ]["ok"], bpe_result.info
+        assert (
+            bpe_result.info["strict_inserted_graph_simulation"]["protocol"]
+            == (
+                "pure-Python greedy merge-graph simulation; this does "
+                "not call Tokenizer.encode"
+            )
+        ), bpe_result.info
         print("BPE-guided donor-token insertion: OK (%d donor surfaces, %d BPE nodes)" % (
             bpe_result.inserted,
             bpe_result.info["bpe_tokens_inserted_total"],

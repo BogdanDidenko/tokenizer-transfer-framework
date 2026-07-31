@@ -1,0 +1,127 @@
+{
+  "description": "Paper-facing baseline set using donor-ID order, boundary-aware donor filtering, and dependency-safe script-aware removal.",
+  "runtime": {
+    "reason": "Pinned evaluation runtime.",
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "schema_version": 1,
+  "tokenizers": [
+    {
+      "label": "nemotron_base",
+      "method": "Base",
+      "source": "artifacts/base/nemotron",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_global",
+      "method": "Global last-ID",
+      "source": "artifacts/global_donor_id/nemotron/global_last_id/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_reset_global",
+      "method": "Target reset + global last-ID",
+      "source": "artifacts/global_donor_id/nemotron/cyrillic_reset_plus_global_last_id/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_script_aware",
+      "method": "Script-aware (ours; donor-ID order)",
+      "source": "artifacts/global_donor_id/nemotron/script_aware_target_reset/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_alabi_frequency",
+      "method": "Alabi-style frequency + target reset (100M; donor-ID order)",
+      "source": "artifacts/alabi_donor_id/nemotron/cyrillic_reset_plus_frequency/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "adapter_spec": "artifacts/adaptbpe_donor_id_fixed/nemotron/runtime.json",
+      "label": "nemotron_adaptbpe_fixed",
+      "method": "AdaptBPE runtime (fixed budget)",
+      "runtime_adapter": "adaptbpe",
+      "source": "artifacts/base/nemotron",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_purason_frequency",
+      "method": "Purason leaf-frequency (100M)",
+      "source": "artifacts/purason/nemotron/leaf_frequency/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "label": "nemotron_retrained_multilingual",
+      "method": "Same-size BPE (UK50/EU50)",
+      "source": "artifacts/retrained_multilingual/nemotron/tokenizer",
+      "target": "nemotron"
+    },
+    {
+      "adapter_spec": "artifacts/adaptbpe_donor_id_expansion/nemotron/runtime.json",
+      "label": "nemotron_adaptbpe",
+      "method": "AdaptBPE runtime (+28,134 vocab)",
+      "runtime_adapter": "adaptbpe",
+      "source": "artifacts/base/nemotron",
+      "target": "nemotron"
+    },
+    {
+      "label": "gpt_base",
+      "method": "Base",
+      "source": "artifacts/base/gpt_oss",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_global",
+      "method": "Global last-ID",
+      "source": "artifacts/global_donor_id/gpt_oss/global_last_id/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_reset_global",
+      "method": "Target reset + global last-ID",
+      "source": "artifacts/global_donor_id/gpt_oss/cyrillic_reset_plus_global_last_id/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_script_aware",
+      "method": "Script-aware (ours; donor-ID order)",
+      "source": "artifacts/global_donor_id/gpt_oss/script_aware_target_reset/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_alabi_frequency",
+      "method": "Alabi-style frequency + target reset (100M; donor-ID order)",
+      "source": "artifacts/alabi_donor_id/gpt_oss/cyrillic_reset_plus_frequency/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "adapter_spec": "artifacts/adaptbpe_donor_id_fixed/gpt_oss/runtime.json",
+      "label": "gpt_adaptbpe_fixed",
+      "method": "AdaptBPE runtime (fixed budget)",
+      "runtime_adapter": "adaptbpe",
+      "source": "artifacts/base/gpt_oss",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_purason_frequency",
+      "method": "Purason leaf-frequency (100M)",
+      "source": "artifacts/purason/gpt_oss/leaf_frequency/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "label": "gpt_retrained_multilingual",
+      "method": "Same-size BPE (UK50/EU50)",
+      "source": "artifacts/retrained_multilingual/gpt_oss/tokenizer",
+      "target": "gpt_oss"
+    },
+    {
+      "adapter_spec": "artifacts/adaptbpe_donor_id_expansion/gpt_oss/runtime.json",
+      "label": "gpt_adaptbpe",
+      "method": "AdaptBPE runtime (+45,398 vocab)",
+      "runtime_adapter": "adaptbpe",
+      "source": "artifacts/base/gpt_oss",
+      "target": "gpt_oss"
+    }
+  ]
+}

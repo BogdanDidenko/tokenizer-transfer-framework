@@ -1,0 +1,47 @@
+{
+  "corpus": {
+    "characters": 13929042,
+    "path": "crh_cyrillic.jsonl.gz",
+    "rows": 94,
+    "sha256": "f6e86ae971fffa2bca9bd8f9c7183bd24e37827cd6202ccd57c95eff565835ee",
+    "text_sequence_sha256": "1d003376e28d2a9038e85579dfe6e73866366c13fa5872d724a861700737c594",
+    "utf8_bytes": 25344900,
+    "words": 1868259
+  },
+  "label": "crh",
+  "name": "crh_cyrillic",
+  "recovery_validation": {
+    "expected_rows": 94,
+    "expected_text_sequence_sha256": "1d003376e28d2a9038e85579dfe6e73866366c13fa5872d724a861700737c594",
+    "expected_words": 1868259,
+    "rows_match": true,
+    "text_sequence_sha256_match": true,
+    "words_match": true
+  },
+  "sampling": {
+    "buffer_size": 100000,
+    "order": [
+      "load_dataset(revision=..., split='train', streaming=True)",
+      "apply the dataset-specific filter, if any",
+      "shuffle(buffer_size=100000, seed=42)",
+      "take(size)"
+    ],
+    "seed": 42,
+    "split": "train",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "schema_version": 1,
+  "software": {
+    "datasets": "4.5.0"
+  },
+  "source": {
+    "filter": {
+      "field": "alphabet",
+      "value": "Cyrillic"
+    },
+    "repo": "QIRIM/crh_monocorpus",
+    "revision": "08b560cc56d4385e243302184e5f25286a109029",
+    "text_field": "text"
+  },
+  "suite": "table6-recovered-v1"
+}

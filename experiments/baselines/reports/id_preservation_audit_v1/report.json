@@ -1,0 +1,923 @@
+{
+  "input_lock": "./artifacts/inputs_lock.json",
+  "input_lock_sha256": "725f79d8a1d0fc7175f69a52d7f46a02f98b95ff76198f1101cc1e4b60af0cd3",
+  "rows": [
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_base",
+      "method": "Base",
+      "moved_retained_tokens": 0,
+      "raw_token_overlap": 131072,
+      "raw_tokens_added": 0,
+      "raw_tokens_removed": 0,
+      "same_token_same_id_fraction_of_base_vocab": 1.0,
+      "same_token_same_id_rows": 131072,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "artifacts/base/nemotron",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_global",
+      "method": "Global last-ID",
+      "moved_retained_tokens": 738,
+      "raw_token_overlap": 103676,
+      "raw_tokens_added": 27396,
+      "raw_tokens_removed": 27396,
+      "same_token_same_id_fraction_of_base_vocab": 0.7853546142578125,
+      "same_token_same_id_rows": 102938,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/global_donor_id/nemotron/global_last_id/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/global_donor_id/nemotron/global_last_id/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "954b27a26d19b9f1d0f97c3bf9def43d2f41f6870be485443350610c8748d4d6"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_reset_global",
+      "method": "Target reset + global last-ID",
+      "moved_retained_tokens": 3708,
+      "raw_token_overlap": 106646,
+      "raw_tokens_added": 24426,
+      "raw_tokens_removed": 24426,
+      "same_token_same_id_fraction_of_base_vocab": 0.7853546142578125,
+      "same_token_same_id_rows": 102938,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/global_donor_id/nemotron/cyrillic_reset_plus_global_last_id/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/global_donor_id/nemotron/cyrillic_reset_plus_global_last_id/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "309c370db8bf7366a0034e8619d303da78cf04edb60da2a542345ec0f1012caf"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_script_aware",
+      "method": "Script-aware (ours; donor-ID order)",
+      "moved_retained_tokens": 3708,
+      "raw_token_overlap": 106646,
+      "raw_tokens_added": 24426,
+      "raw_tokens_removed": 24426,
+      "same_token_same_id_fraction_of_base_vocab": 0.7853546142578125,
+      "same_token_same_id_rows": 102938,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/global_donor_id/nemotron/script_aware_target_reset/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/global_donor_id/nemotron/script_aware_target_reset/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "fa615228fc126bf16652cfb7c4b59deb2bb83d1e21797cb03e64ee139f307044"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_alabi_frequency",
+      "method": "Alabi-style frequency + target reset (100M; donor-ID order)",
+      "moved_retained_tokens": 3708,
+      "raw_token_overlap": 106646,
+      "raw_tokens_added": 24426,
+      "raw_tokens_removed": 24426,
+      "same_token_same_id_fraction_of_base_vocab": 0.7853546142578125,
+      "same_token_same_id_rows": 102938,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/alabi_donor_id/nemotron/cyrillic_reset_plus_frequency/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/alabi_donor_id/nemotron/cyrillic_reset_plus_frequency/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "13ce862e6dc148785a42be2c66d79811cdac55ce6c9bab0f41216c2763a0aade"
+    },
+    {
+      "adapter_mode": "fixed_budget_replacement",
+      "adapter_spec": "./artifacts/adaptbpe_donor_id_fixed/nemotron/runtime.json",
+      "adapter_spec_sha256": "9503d7c608041ab59b9745f555a387e68807c9c6cc7ae7fbf8616820e6c43318",
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "runtime_adapter_spec",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "candidate_model_vocab_ids_unique": true,
+        "donor_model_tokens_disjoint_from_retained_vocab": true,
+        "donor_model_tokens_unique": true,
+        "final_model_vocab_size_matches_runtime_spec": true,
+        "removed_ids_in_base_model_vocab": true,
+        "removed_ids_unique": true,
+        "replacement_ids_match_removed_ids_in_order": true,
+        "selected_tokens_match_donor_rows": true
+      },
+      "label": "nemotron_adaptbpe_fixed",
+      "method": "AdaptBPE runtime (fixed budget)",
+      "moved_retained_tokens": 3582,
+      "raw_token_overlap": 106521,
+      "raw_tokens_added": 24551,
+      "raw_tokens_removed": 24551,
+      "same_token_same_id_fraction_of_base_vocab": 0.7853622436523438,
+      "same_token_same_id_rows": 102939,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "artifacts/base/nemotron",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131072,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_purason_frequency",
+      "method": "Purason leaf-frequency (100M)",
+      "moved_retained_tokens": 5571,
+      "raw_token_overlap": 102938,
+      "raw_tokens_added": 28134,
+      "raw_tokens_removed": 28134,
+      "same_token_same_id_fraction_of_base_vocab": 0.7428512573242188,
+      "same_token_same_id_rows": 97367,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/purason/nemotron/leaf_frequency/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/purason/nemotron/leaf_frequency/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "722a749612b3d9ba31d6b97f88c05754920020f507c9eccbb08d13c8ceffcce1"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 131066,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "nemotron_retrained_multilingual",
+      "method": "Same-size BPE (UK50/EU50)",
+      "moved_retained_tokens": 46690,
+      "raw_token_overlap": 46703,
+      "raw_tokens_added": 84363,
+      "raw_tokens_removed": 84369,
+      "same_token_same_id_fraction_of_base_vocab": 9.918212890625e-05,
+      "same_token_same_id_rows": 13,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "./artifacts/retrained_multilingual/nemotron/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/retrained_multilingual/nemotron/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "9fc664191747cb2dc670d72cc9fbba7ce996ce8e67a3b5a831dd5f5330fc4794"
+    },
+    {
+      "adapter_mode": "expansion",
+      "adapter_spec": "./artifacts/adaptbpe_donor_id_expansion/nemotron/runtime.json",
+      "adapter_spec_sha256": "d38ea2fafe3c742aff4ea1ce7987816c25ac12b62f4977be21988472365e6d90",
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "runtime_adapter_spec",
+      "available": true,
+      "base_model_vocab_entries": 131072,
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "candidate_model_vocab_entries": 159206,
+      "invariants": {
+        "candidate_model_vocab_ids_unique": true,
+        "donor_model_tokens_disjoint_from_retained_vocab": true,
+        "donor_model_tokens_unique": true,
+        "final_model_vocab_size_matches_runtime_spec": true,
+        "removed_ids_in_base_model_vocab": true,
+        "removed_ids_unique": true,
+        "replacement_ids_match_removed_ids_in_order": null,
+        "selected_tokens_match_donor_rows": true
+      },
+      "label": "nemotron_adaptbpe",
+      "method": "AdaptBPE runtime (+28,134 vocab)",
+      "moved_retained_tokens": 0,
+      "raw_token_overlap": 131072,
+      "raw_tokens_added": 28134,
+      "raw_tokens_removed": 0,
+      "same_token_same_id_fraction_of_base_vocab": 1.0,
+      "same_token_same_id_rows": 131072,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 994,
+      "source": "artifacts/base/nemotron",
+      "special_token_rows": [
+        {
+          "base_id": 1,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<s>",
+          "same_id": true
+        },
+        {
+          "base_id": 11,
+          "candidate_id": 11,
+          "configured_in_candidate": true,
+          "content": "<|im_end|>",
+          "same_id": true
+        },
+        {
+          "base_id": 0,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<unk>",
+          "same_id": true
+        }
+      ],
+      "target": "nemotron"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_base",
+      "method": "Base",
+      "moved_retained_tokens": 0,
+      "raw_token_overlap": 199998,
+      "raw_tokens_added": 0,
+      "raw_tokens_removed": 0,
+      "same_token_same_id_fraction_of_base_vocab": 1.0,
+      "same_token_same_id_rows": 199998,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "artifacts/base/gpt_oss",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_global",
+      "method": "Global last-ID",
+      "moved_retained_tokens": 874,
+      "raw_token_overlap": 155474,
+      "raw_tokens_added": 44524,
+      "raw_tokens_removed": 44524,
+      "same_token_same_id_fraction_of_base_vocab": 0.7730077300773007,
+      "same_token_same_id_rows": 154600,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/global_donor_id/gpt_oss/global_last_id/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/global_donor_id/gpt_oss/global_last_id/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "2c704d310a620742f9ea7a5cd80b6b8e2b2be4a8936b76dbb64ed6dc951b1075"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_reset_global",
+      "method": "Target reset + global last-ID",
+      "moved_retained_tokens": 4138,
+      "raw_token_overlap": 158738,
+      "raw_tokens_added": 41260,
+      "raw_tokens_removed": 41260,
+      "same_token_same_id_fraction_of_base_vocab": 0.7730077300773007,
+      "same_token_same_id_rows": 154600,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/global_donor_id/gpt_oss/cyrillic_reset_plus_global_last_id/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/global_donor_id/gpt_oss/cyrillic_reset_plus_global_last_id/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "d759008ba763f3eada7c0b5395bc4654eddc5a3cb4e7155ff95015932450c13e"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_script_aware",
+      "method": "Script-aware (ours; donor-ID order)",
+      "moved_retained_tokens": 4138,
+      "raw_token_overlap": 158738,
+      "raw_tokens_added": 41260,
+      "raw_tokens_removed": 41260,
+      "same_token_same_id_fraction_of_base_vocab": 0.7730077300773007,
+      "same_token_same_id_rows": 154600,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/global_donor_id/gpt_oss/script_aware_target_reset/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/global_donor_id/gpt_oss/script_aware_target_reset/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "3023edab699c291687e09587a24614bf99be30eabcaf5affe72ac174bfec2a93"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_alabi_frequency",
+      "method": "Alabi-style frequency + target reset (100M; donor-ID order)",
+      "moved_retained_tokens": 4138,
+      "raw_token_overlap": 158738,
+      "raw_tokens_added": 41260,
+      "raw_tokens_removed": 41260,
+      "same_token_same_id_fraction_of_base_vocab": 0.7730077300773007,
+      "same_token_same_id_rows": 154600,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/alabi_donor_id/gpt_oss/cyrillic_reset_plus_frequency/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/alabi_donor_id/gpt_oss/cyrillic_reset_plus_frequency/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "137d5563f205e4d38111401a8d72faa6f817d541d1d4fe5faead0753a1ce92f5"
+    },
+    {
+      "adapter_mode": "fixed_budget_replacement",
+      "adapter_spec": "./artifacts/adaptbpe_donor_id_fixed/gpt_oss/runtime.json",
+      "adapter_spec_sha256": "b9e40ac2a70b35ee3ad8a44e741238cc077726c92a89e27f8b174764b94a26de",
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "runtime_adapter_spec",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "candidate_model_vocab_ids_unique": true,
+        "donor_model_tokens_disjoint_from_retained_vocab": true,
+        "donor_model_tokens_unique": true,
+        "final_model_vocab_size_matches_runtime_spec": true,
+        "removed_ids_in_base_model_vocab": true,
+        "removed_ids_unique": true,
+        "replacement_ids_match_removed_ids_in_order": true,
+        "selected_tokens_match_donor_rows": true
+      },
+      "label": "gpt_adaptbpe_fixed",
+      "method": "AdaptBPE runtime (fixed budget)",
+      "moved_retained_tokens": 4000,
+      "raw_token_overlap": 158600,
+      "raw_tokens_added": 41398,
+      "raw_tokens_removed": 41398,
+      "same_token_same_id_fraction_of_base_vocab": 0.7730077300773007,
+      "same_token_same_id_rows": 154600,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "artifacts/base/gpt_oss",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss"
+    },
+    {
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 199998,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_purason_frequency",
+      "method": "Purason leaf-frequency (100M)",
+      "moved_retained_tokens": 6885,
+      "raw_token_overlap": 154600,
+      "raw_tokens_added": 45398,
+      "raw_tokens_removed": 45398,
+      "same_token_same_id_fraction_of_base_vocab": 0.7385823858238583,
+      "same_token_same_id_rows": 147715,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/purason/gpt_oss/leaf_frequency/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/purason/gpt_oss/leaf_frequency/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "2bcdc2ddcf19150d86032bbb7c804a2bab83a18f6422ac85346a9166a03b14c6"
+    },
+    {
+      "all_special_token_ids_preserved": false,
+      "artifact_kind": "standalone_tokenizer",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 200019,
+      "invariants": {
+        "model_vocab_ids_unique": true
+      },
+      "label": "gpt_retrained_multilingual",
+      "method": "Same-size BPE (UK50/EU50)",
+      "moved_retained_tokens": 58168,
+      "raw_token_overlap": 58170,
+      "raw_tokens_added": 141849,
+      "raw_tokens_removed": 141828,
+      "same_token_same_id_fraction_of_base_vocab": 1.000010000100001e-05,
+      "same_token_same_id_rows": 2,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "./artifacts/retrained_multilingual/gpt_oss/tokenizer",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 0,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": false
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 4,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": false
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 1,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": false
+        }
+      ],
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/retrained_multilingual/gpt_oss/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "d08c411528bee5da61eeda9ee42cda897626a8a5b70e88c20c827187bcf452db"
+    },
+    {
+      "adapter_mode": "expansion",
+      "adapter_spec": "./artifacts/adaptbpe_donor_id_expansion/gpt_oss/runtime.json",
+      "adapter_spec_sha256": "8413d77d72e53e10b9eb039a55d79e21cf0167f15a29649e2b493b9f1a8fcbb7",
+      "all_special_token_ids_preserved": true,
+      "artifact_kind": "runtime_adapter_spec",
+      "available": true,
+      "base_model_vocab_entries": 199998,
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "candidate_model_vocab_entries": 245396,
+      "invariants": {
+        "candidate_model_vocab_ids_unique": true,
+        "donor_model_tokens_disjoint_from_retained_vocab": true,
+        "donor_model_tokens_unique": true,
+        "final_model_vocab_size_matches_runtime_spec": true,
+        "removed_ids_in_base_model_vocab": true,
+        "removed_ids_unique": true,
+        "replacement_ids_match_removed_ids_in_order": null,
+        "selected_tokens_match_donor_rows": true
+      },
+      "label": "gpt_adaptbpe",
+      "method": "AdaptBPE runtime (+45,398 vocab)",
+      "moved_retained_tokens": 0,
+      "raw_token_overlap": 199998,
+      "raw_tokens_added": 45398,
+      "raw_tokens_removed": 0,
+      "same_token_same_id_fraction_of_base_vocab": 1.0,
+      "same_token_same_id_rows": 199998,
+      "schema_version": 1,
+      "serialized_special_added_token_rows": 21,
+      "source": "artifacts/base/gpt_oss",
+      "special_token_rows": [
+        {
+          "base_id": 199998,
+          "candidate_id": 199998,
+          "configured_in_candidate": true,
+          "content": "<|startoftext|>",
+          "same_id": true
+        },
+        {
+          "base_id": 200002,
+          "candidate_id": 200002,
+          "configured_in_candidate": true,
+          "content": "<|return|>",
+          "same_id": true
+        },
+        {
+          "base_id": 199999,
+          "candidate_id": 199999,
+          "configured_in_candidate": true,
+          "content": "<|endoftext|>",
+          "same_id": true
+        }
+      ],
+      "target": "gpt_oss"
+    }
+  ],
+  "schema_version": 1,
+  "tokenizer_config": "./configs/table6_tokenizers_final.json",
+  "tokenizer_config_sha256": "971055e90fd2b08d8c0e1b8b1c692bd673317f3cddfdae8e45c810048e4ac3a9"
+}

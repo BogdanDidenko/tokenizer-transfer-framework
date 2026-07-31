@@ -1,0 +1,43 @@
+{
+  "corpus": {
+    "characters": 165394760,
+    "path": "malyuk_uk.jsonl.gz",
+    "rows": 100000,
+    "sha256": "963d7e1740b64a7d32bb2fb60ac12c3d6db2c0d92fc30f30446953da48b49370",
+    "text_sequence_sha256": "2ef82308752721255cdbc40f98c3dcbd1edb5c6eba46b3b7e387d980d14dd87f",
+    "utf8_bytes": 295948564,
+    "words": 22898164
+  },
+  "label": "uk",
+  "name": "malyuk_uk",
+  "recovery_validation": {
+    "expected_rows": 100000,
+    "expected_text_sequence_sha256": "2ef82308752721255cdbc40f98c3dcbd1edb5c6eba46b3b7e387d980d14dd87f",
+    "expected_words": 22898164,
+    "rows_match": true,
+    "text_sequence_sha256_match": true,
+    "words_match": true
+  },
+  "sampling": {
+    "buffer_size": 100000,
+    "order": [
+      "load_dataset(revision=..., split='train', streaming=True)",
+      "apply the dataset-specific filter, if any",
+      "shuffle(buffer_size=100000, seed=42)",
+      "take(size)"
+    ],
+    "seed": 42,
+    "split": "train",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "schema_version": 1,
+  "software": {
+    "datasets": "4.5.0"
+  },
+  "source": {
+    "repo": "lang-uk/malyuk",
+    "revision": "59c5b6d7384c716562c7a6e5ab853c9246ec06e2",
+    "text_field": "text"
+  },
+  "suite": "table6-recovered-v1"
+}
