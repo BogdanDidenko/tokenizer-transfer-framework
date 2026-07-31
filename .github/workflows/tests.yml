@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+    branches: [main, "agent/**"]
+  pull_request:
+
+jobs:
+  framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - run: pip install -e ".[test]"
+      - run: python verify_offline_tokenizer_transfer.py
+
+  tokshop-reproducibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: experiments/baselines/requirements.txt
+      - name: Fetch and verify released tokenizers
+        working-directory: experiments/baselines
+        run: python -m src.fetch_release_assets
+      - name: Install pinned construction environment
+        working-directory: experiments/baselines
+        run: |
+          pip install -r requirements.txt
+          pip install -e ../..
+      - name: Verify paper tables and construction invariants
+        working-directory: experiments/baselines
+        env:
+          PYTHONPATH: "../..:."
+        run: python -m unittest discover -s tests -v
