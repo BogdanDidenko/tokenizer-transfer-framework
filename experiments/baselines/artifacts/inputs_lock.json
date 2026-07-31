@@ -1,0 +1,34 @@
+{
+  "config_path": "configs/main.json",
+  "donor": {
+    "minimum_surface_length": 2,
+    "repo_id": "lapa-llm/tokenizer",
+    "resolved_file": "artifacts/base/donor/uk_tokenizer.json",
+    "revision": "45fc51f3a663dad16b15c13eb1da47951d9a54b5",
+    "sha256": "57cb87e92a788ff3d4eabd6bd2645ba92d988e4e6f76d05cc3edd59842b50ee6",
+    "tokenizer_file": "uk_tokenizer.json"
+  },
+  "schema_version": 1,
+  "targets": {
+    "gpt_oss": {
+      "base_repo_id": "openai/gpt-oss-20b",
+      "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "paper_artifact_repo_id": "transhumanist-already-exists/DOROFEEVA-gpt-oss-tokenizer",
+      "paper_artifact_revision": "18dbdecf60c9566fa2a2b591a2cdcc115a275ac2",
+      "paper_artifact_tokenizer_sha256": "7ebf2d99cc8a1eba962e8ee23149c1853b39980676a70946388e4c8a559e0a5a",
+      "resolved_base_dir": "artifacts/base/gpt_oss",
+      "slot_budget": 45398
+    },
+    "nemotron": {
+      "base_repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+      "base_revision": "97ab8012882a655dc38df4fee47422aca9caca07",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "paper_artifact_repo_id": "transhumanist-already-exists/karpotron-tokenizer",
+      "paper_artifact_revision": "c8431f14a8822d3b3c5937b70a56ff662457709f",
+      "paper_artifact_tokenizer_sha256": "2896ccdc300702c23f36a975cec972c03f5a4c0c289c18b0a9027b3e66a26c90",
+      "resolved_base_dir": "artifacts/base/nemotron",
+      "slot_budget": 28134
+    }
+  }
+}

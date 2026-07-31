@@ -1,0 +1,4426 @@
+{
+  "input_lock": "./artifacts/inputs_lock.json",
+  "input_lock_sha256": "725f79d8a1d0fc7175f69a52d7f46a02f98b95ff76198f1101cc1e4b60af0cd3",
+  "reports": [
+    {
+      "base_source": "artifacts/base/nemotron",
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "definitions": {
+        "operational_isolated_reachability": "The full tokenizer pipeline encodes the isolated raw surface as exactly its expected ID.",
+        "strict_merge_reachability": "A model-vocabulary key reduces to exactly its own expected ID through the BPE model with ignore_merges=false. The pre-tokenizer and added-token matcher are bypassed."
+      },
+      "label": "nemotron_direct_merge_true",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=true)",
+      "model": {
+        "added_token_contents_in_model_vocab": 1000,
+        "added_token_contents_outside_model_vocab": 0,
+        "added_token_rows": 1000,
+        "default_ignore_merges": true,
+        "dropout": null,
+        "model_vocab_entries": 131072,
+        "type": "BPE"
+      },
+      "runtime": {
+        "python": "3.14.0",
+        "tokenizers": "0.22.1",
+        "transformers": "4.57.3"
+      },
+      "schema_version": 1,
+      "scopes": {
+        "operational_added_tokens": {
+          "available": true,
+          "broken": 0,
+          "checked": 1000,
+          "denominator": 1000,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": true,
+          "ok": true,
+          "passed": 1000,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 1000,
+          "roundtrip_broken": 0,
+          "scope": "tokenizer.json added-token rows"
+        },
+        "operational_default_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_default_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": true,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "operational_ignore_merges_false_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_ignore_merges_false_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "strict_backend_candidate_new_model_vocab": {
+          "available": true,
+          "broken": 3956,
+          "checked": 24153,
+          "denominator": 24153,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 20197,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 24153,
+          "scope": "candidate model-vocabulary keys absent from the base model vocabulary",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_full_model_vocab_excluding_added": {
+          "available": true,
+          "broken": 4513,
+          "checked": 130072,
+          "denominator": 130072,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 125559,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 130072,
+          "scope": "entire candidate model vocabulary excluding added-token contents",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_inserted_nodes": {
+          "available": true,
+          "broken": 4513,
+          "checked": 28134,
+          "denominator": 28134,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 23621,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 28134,
+          "scope": "inserted BPE nodes recorded by tokenizer_surgery_info.json",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_retained_same_id_model_vocab": {
+          "available": true,
+          "base_broken": 0,
+          "broken": 0,
+          "checked": 101938,
+          "denominator": 101938,
+          "examples": [],
+          "excluded": 0,
+          "newly_broken": 0,
+          "newly_broken_examples": [],
+          "newly_repaired": 0,
+          "newly_repaired_examples": [],
+          "ok": true,
+          "passed": 101938,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 101938,
+          "scope": "candidate/base model-vocabulary overlap with identical IDs, excluding added-token contents",
+          "vocab_id_mismatches": 0
+        }
+      },
+      "surgery_info": "./artifacts/direct_merge_transfer/nemotron/tokenizer/tokenizer_surgery_info.json",
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/nemotron/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "cd14ad5cf6c9ec8228ce90838e8fbfacb07323d15224363f82f46d5c50b5bd5c",
+      "tokenizer_source": "./artifacts/direct_merge_transfer/nemotron/tokenizer"
+    },
+    {
+      "base_source": "artifacts/base/nemotron",
+      "base_tokenizer_json": "artifacts/base/nemotron/tokenizer.json",
+      "base_tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "definitions": {
+        "operational_isolated_reachability": "The full tokenizer pipeline encodes the isolated raw surface as exactly its expected ID.",
+        "strict_merge_reachability": "A model-vocabulary key reduces to exactly its own expected ID through the BPE model with ignore_merges=false. The pre-tokenizer and added-token matcher are bypassed."
+      },
+      "label": "nemotron_direct_merge_false",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=false)",
+      "model": {
+        "added_token_contents_in_model_vocab": 1000,
+        "added_token_contents_outside_model_vocab": 0,
+        "added_token_rows": 1000,
+        "default_ignore_merges": false,
+        "dropout": null,
+        "model_vocab_entries": 131072,
+        "type": "BPE"
+      },
+      "runtime": {
+        "python": "3.14.0",
+        "tokenizers": "0.22.1",
+        "transformers": "4.57.3"
+      },
+      "schema_version": 1,
+      "scopes": {
+        "operational_added_tokens": {
+          "available": true,
+          "broken": 0,
+          "checked": 1000,
+          "denominator": 1000,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 1000,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 1000,
+          "roundtrip_broken": 0,
+          "scope": "tokenizer.json added-token rows"
+        },
+        "operational_default_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_default_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "operational_ignore_merges_false_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_ignore_merges_false_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "strict_backend_candidate_new_model_vocab": {
+          "available": true,
+          "broken": 3956,
+          "checked": 24153,
+          "denominator": 24153,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 20197,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 24153,
+          "scope": "candidate model-vocabulary keys absent from the base model vocabulary",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_full_model_vocab_excluding_added": {
+          "available": true,
+          "broken": 4513,
+          "checked": 130072,
+          "denominator": 130072,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 125559,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 130072,
+          "scope": "entire candidate model vocabulary excluding added-token contents",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_inserted_nodes": {
+          "available": true,
+          "broken": 4513,
+          "checked": 28134,
+          "denominator": 28134,
+          "examples": [
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                44816,
+                76059
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "ÑĢÑĥÐ±",
+                "Ð¾Ð¿ÑĢÐ¾Ð²"
+              ],
+              "expected_id": 1315,
+              "piece_count": 4,
+              "token": "ĠÑĤÑĢÑĥÐ±Ð¾Ð¿ÑĢÐ¾Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130373,
+                105365,
+                130651
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÐµÐ·",
+                "ÐµÑĢÐ²",
+                "Ð½Ð¾Ð³Ð¾"
+              ],
+              "expected_id": 1323,
+              "piece_count": 5,
+              "token": "ĠÑĢÐµÐ·ÐµÑĢÐ²Ð½Ð¾Ð³Ð¾"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                128934,
+                74021
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÐ°ÑĤÐ¸",
+                "ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+              ],
+              "expected_id": 1396,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÐ°ÑĤÐ¸ÑģÑĤÐ¸ÑĩÐ½Ð¸Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                130611,
+                91641
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¼Ñĸ",
+                "ÑīÐµÐ½Ð°"
+              ],
+              "expected_id": 1570,
+              "piece_count": 5,
+              "token": "ĠÑĢÐ¾Ð·Ð¼ÑĸÑīÐµÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                130458,
+                125938
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÑĤÑĸ",
+                "Ð½Ð°Ð¼Ð¸"
+              ],
+              "expected_id": 1705,
+              "piece_count": 4,
+              "token": "ĠÑģÑĤÑĸÐ½Ð°Ð¼Ð¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                129428,
+                127115
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÑĥÑĤ",
+                "Ð»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+              ],
+              "expected_id": 1732,
+              "piece_count": 4,
+              "token": "ĠÑĩÑĥÑĤÐ»Ð¸Ð²Ð¾ÑģÑĤÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                127749,
+                128672
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ð°Ð±",
+                "Ð¾ÑĢÑĸ"
+              ],
+              "expected_id": 1835,
+              "piece_count": 4,
+              "token": "ĠÑĤÐ°Ð±Ð¾ÑĢÑĸ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1131,
+                131007,
+                128223,
+                130827
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĥ",
+                "Ñħ",
+                "Ð²Ð°Ð»Ð¸",
+                "Ð»Ð°"
+              ],
+              "expected_id": 1886,
+              "piece_count": 5,
+              "token": "ĠÑĥÑħÐ²Ð°Ð»Ð¸Ð»Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                104129,
+                130835
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑıÐ´",
+                "ÐºÐ¸"
+              ],
+              "expected_id": 2086,
+              "piece_count": 4,
+              "token": "ĠÑĢÑıÐ´ÐºÐ¸"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1150,
+                112542,
+                126621
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĸ",
+                "ÑģÑĤÐ¾ÑĢÐ¸",
+                "ÑĩÐ½Ð°"
+              ],
+              "expected_id": 2191,
+              "piece_count": 4,
+              "token": "ĠÑĸÑģÑĤÐ¾ÑĢÐ¸ÑĩÐ½Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1132,
+                130917,
+                130274,
+                126416
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ħ",
+                "Ð¾ÑĢ",
+                "Ð¼Ñĥ",
+                "Ð»ÑİÐ²Ð°Ð½Ð½Ñı"
+              ],
+              "expected_id": 2242,
+              "piece_count": 5,
+              "token": "ĠÑĦÐ¾ÑĢÐ¼ÑĥÐ»ÑİÐ²Ð°Ð½Ð½Ñı"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                131071,
+                129104,
+                129887
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¾",
+                "ÑĨÑĸÐ°Ð»ÑĮ",
+                "Ð½Ð¾Ð¼Ñĥ"
+              ],
+              "expected_id": 2752,
+              "piece_count": 5,
+              "token": "ĠÑģÐ¾ÑĨÑĸÐ°Ð»ÑĮÐ½Ð¾Ð¼Ñĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1135,
+                130953,
+                130276
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ĩ",
+                "ÐµÑĢ",
+                "Ð³Ð°"
+              ],
+              "expected_id": 2895,
+              "piece_count": 4,
+              "token": "ĠÑĩÐµÑĢÐ³Ð°"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                87696
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "ÐºÐµÑĢ"
+              ],
+              "expected_id": 2896,
+              "piece_count": 3,
+              "token": "ĠÑģÐºÐµÑĢ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130873,
+                73201
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "ÑĸÐ²",
+                "Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+              ],
+              "expected_id": 3032,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĸÐ²Ð½Ð¾Ð¿ÑĢÐ°Ð²"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                131049,
+                128709
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ñĥ",
+                "Ð±Ðµ"
+              ],
+              "expected_id": 3116,
+              "piece_count": 4,
+              "token": "ĠÑĢÑĥÐ±Ðµ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1129,
+                117852,
+                131007
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "ģ",
+                "Ð¸Ð»Ð°",
+                "Ñħ"
+              ],
+              "expected_id": 3447,
+              "piece_count": 4,
+              "token": "ĠÑģÐ¸Ð»Ð°Ñħ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1130,
+                131051,
+                109657
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ĥ",
+                "Ðµ",
+                "Ð¾ÑĢÑĸÐ¹"
+              ],
+              "expected_id": 3521,
+              "piece_count": 4,
+              "token": "ĠÑĤÐµÐ¾ÑĢÑĸÐ¹"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                112547
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð¿Ð¸ÑģÑĥ"
+              ],
+              "expected_id": 3781,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð¿Ð¸ÑģÑĥ"
+            },
+            {
+              "actual_ids": [
+                1696,
+                1128,
+                130568,
+                125380
+              ],
+              "actual_tokens": [
+                "ĠÑ",
+                "Ģ",
+                "Ð¾Ð·",
+                "Ð±Ð¸ÑĢÐ°"
+              ],
+              "expected_id": 3784,
+              "piece_count": 4,
+              "token": "ĠÑĢÐ¾Ð·Ð±Ð¸ÑĢÐ°"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 23621,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 28134,
+          "scope": "inserted BPE nodes recorded by tokenizer_surgery_info.json",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_retained_same_id_model_vocab": {
+          "available": true,
+          "base_broken": 0,
+          "broken": 0,
+          "checked": 101938,
+          "denominator": 101938,
+          "examples": [],
+          "excluded": 0,
+          "newly_broken": 0,
+          "newly_broken_examples": [],
+          "newly_repaired": 0,
+          "newly_repaired_examples": [],
+          "ok": true,
+          "passed": 101938,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 101938,
+          "scope": "candidate/base model-vocabulary overlap with identical IDs, excluding added-token contents",
+          "vocab_id_mismatches": 0
+        }
+      },
+      "surgery_info": "./artifacts/direct_merge_transfer/nemotron/tokenizer_ignore_merges_false/tokenizer_surgery_info.json",
+      "target": "nemotron",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/nemotron/tokenizer_ignore_merges_false/tokenizer.json",
+      "tokenizer_sha256": "38c248f8b6545a833a198d9b5592dea69ae8f7d67a86135cf531653b9869a6b5",
+      "tokenizer_source": "./artifacts/direct_merge_transfer/nemotron/tokenizer_ignore_merges_false"
+    },
+    {
+      "base_source": "artifacts/base/gpt_oss",
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "definitions": {
+        "operational_isolated_reachability": "The full tokenizer pipeline encodes the isolated raw surface as exactly its expected ID.",
+        "strict_merge_reachability": "A model-vocabulary key reduces to exactly its own expected ID through the BPE model with ignore_merges=false. The pre-tokenizer and added-token matcher are bypassed."
+      },
+      "label": "gpt_direct_merge_true",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=true)",
+      "model": {
+        "added_token_contents_in_model_vocab": 0,
+        "added_token_contents_outside_model_vocab": 21,
+        "added_token_rows": 21,
+        "default_ignore_merges": true,
+        "dropout": null,
+        "model_vocab_entries": 199998,
+        "type": "BPE"
+      },
+      "runtime": {
+        "python": "3.14.0",
+        "tokenizers": "0.22.1",
+        "transformers": "4.57.3"
+      },
+      "schema_version": 1,
+      "scopes": {
+        "operational_added_tokens": {
+          "available": true,
+          "broken": 0,
+          "checked": 21,
+          "denominator": 21,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": true,
+          "ok": true,
+          "passed": 21,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 21,
+          "roundtrip_broken": 0,
+          "scope": "tokenizer.json added-token rows"
+        },
+        "operational_default_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_default_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": true,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "operational_ignore_merges_false_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_ignore_merges_false_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "strict_backend_candidate_new_model_vocab": {
+          "available": true,
+          "broken": 104,
+          "checked": 40304,
+          "denominator": 40304,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 40200,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 40304,
+          "scope": "candidate model-vocabulary keys absent from the base model vocabulary",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_full_model_vocab_excluding_added": {
+          "available": true,
+          "broken": 104,
+          "checked": 199998,
+          "denominator": 199998,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 199894,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 199998,
+          "scope": "entire candidate model vocabulary excluding added-token contents",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_inserted_nodes": {
+          "available": true,
+          "broken": 104,
+          "checked": 45398,
+          "denominator": 45398,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 45294,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 45398,
+          "scope": "inserted BPE nodes recorded by tokenizer_surgery_info.json",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_retained_same_id_model_vocab": {
+          "available": true,
+          "base_broken": 0,
+          "broken": 0,
+          "checked": 154600,
+          "denominator": 154600,
+          "examples": [],
+          "excluded": 0,
+          "newly_broken": 0,
+          "newly_broken_examples": [],
+          "newly_repaired": 0,
+          "newly_repaired_examples": [],
+          "ok": true,
+          "passed": 154600,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 154600,
+          "scope": "candidate/base model-vocabulary overlap with identical IDs, excluding added-token contents",
+          "vocab_id_mismatches": 0
+        }
+      },
+      "surgery_info": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer/tokenizer_surgery_info.json",
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer/tokenizer.json",
+      "tokenizer_sha256": "48367fe7ffa298789a71ae623d035813785afc1ff0bfd01b31a2b4ff4c08c594",
+      "tokenizer_source": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer"
+    },
+    {
+      "base_source": "artifacts/base/gpt_oss",
+      "base_tokenizer_json": "artifacts/base/gpt_oss/tokenizer.json",
+      "base_tokenizer_sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "definitions": {
+        "operational_isolated_reachability": "The full tokenizer pipeline encodes the isolated raw surface as exactly its expected ID.",
+        "strict_merge_reachability": "A model-vocabulary key reduces to exactly its own expected ID through the BPE model with ignore_merges=false. The pre-tokenizer and added-token matcher are bypassed."
+      },
+      "label": "gpt_direct_merge_false",
+      "method": "Direct Ukrainian BPE merge transfer (ignore_merges=false)",
+      "model": {
+        "added_token_contents_in_model_vocab": 0,
+        "added_token_contents_outside_model_vocab": 21,
+        "added_token_rows": 21,
+        "default_ignore_merges": false,
+        "dropout": null,
+        "model_vocab_entries": 199998,
+        "type": "BPE"
+      },
+      "runtime": {
+        "python": "3.14.0",
+        "tokenizers": "0.22.1",
+        "transformers": "4.57.3"
+      },
+      "schema_version": 1,
+      "scopes": {
+        "operational_added_tokens": {
+          "available": true,
+          "broken": 0,
+          "checked": 21,
+          "denominator": 21,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 21,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 21,
+          "roundtrip_broken": 0,
+          "scope": "tokenizer.json added-token rows"
+        },
+        "operational_default_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_default_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "operational_ignore_merges_false_candidate_new_decodable_keys": {
+          "available": false,
+          "broken": null,
+          "checked": 0,
+          "denominator": null,
+          "examples": [],
+          "excluded": null,
+          "ok": null,
+          "reason": "Disabled for this candidate; enable audit_candidate_new_operational",
+          "scope": "candidate-new decodable model-vocabulary keys"
+        },
+        "operational_ignore_merges_false_donor_surfaces": {
+          "available": true,
+          "broken": 0,
+          "checked": 0,
+          "denominator": 0,
+          "examples": [],
+          "excluded": 0,
+          "ignore_merges": false,
+          "ok": true,
+          "passed": 0,
+          "protocol": "full tokenizers.Tokenizer.encode(raw_surface, add_special_tokens=false)",
+          "requested": 0,
+          "roundtrip_broken": 0,
+          "scope": "donor replacement raw surfaces"
+        },
+        "strict_backend_candidate_new_model_vocab": {
+          "available": true,
+          "broken": 104,
+          "checked": 40304,
+          "denominator": 40304,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 40200,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 40304,
+          "scope": "candidate model-vocabulary keys absent from the base model vocabulary",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_full_model_vocab_excluding_added": {
+          "available": true,
+          "broken": 104,
+          "checked": 199998,
+          "denominator": 199998,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 199894,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 199998,
+          "scope": "entire candidate model vocabulary excluding added-token contents",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_inserted_nodes": {
+          "available": true,
+          "broken": 104,
+          "checked": 45398,
+          "denominator": 45398,
+          "examples": [
+            {
+              "actual_ids": [
+                2301,
+                239,
+                181901
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "Ð°ÑĤÑĥ"
+              ],
+              "expected_id": 6470,
+              "piece_count": 3,
+              "token": "ĠÒĳÐ°ÑĤÑĥ"
+            },
+            {
+              "actual_ids": [
+                75,
+                3053
+              ],
+              "actual_tokens": [
+                "l",
+                "oud"
+              ],
+              "expected_id": 9557,
+              "piece_count": 2,
+              "token": "loud"
+            },
+            {
+              "actual_ids": [
+                49809,
+                222
+              ],
+              "actual_tokens": [
+                "ĠâĶ",
+                "Ģ"
+              ],
+              "expected_id": 12124,
+              "piece_count": 2,
+              "token": "ĠâĶĢ"
+            },
+            {
+              "actual_ids": [
+                4570,
+                117889
+              ],
+              "actual_tokens": [
+                "Ġinc",
+                "ognito"
+              ],
+              "expected_id": 25297,
+              "piece_count": 2,
+              "token": "Ġincognito"
+            },
+            {
+              "actual_ids": [
+                159786,
+                102046
+              ],
+              "actual_tokens": [
+                "ĠYing",
+                "luck"
+              ],
+              "expected_id": 28495,
+              "piece_count": 2,
+              "token": "ĠYingluck"
+            },
+            {
+              "actual_ids": [
+                289,
+                102046
+              ],
+              "actual_tokens": [
+                "ing",
+                "luck"
+              ],
+              "expected_id": 33446,
+              "piece_count": 2,
+              "token": "ingluck"
+            },
+            {
+              "actual_ids": [
+                81,
+                1246
+              ],
+              "actual_tokens": [
+                "r",
+                "ator"
+              ],
+              "expected_id": 48983,
+              "piece_count": 2,
+              "token": "rator"
+            },
+            {
+              "actual_ids": [
+                148812,
+                771
+              ],
+              "actual_tokens": [
+                "Ġ__________",
+                "__"
+              ],
+              "expected_id": 50488,
+              "piece_count": 2,
+              "token": "Ġ____________"
+            },
+            {
+              "actual_ids": [
+                71,
+                15231,
+                76
+              ],
+              "actual_tokens": [
+                "h",
+                "cmp",
+                "m"
+              ],
+              "expected_id": 50664,
+              "piece_count": 3,
+              "token": "hcmpm"
+            },
+            {
+              "actual_ids": [
+                66987,
+                53
+              ],
+              "actual_tokens": [
+                "ĠICT",
+                "V"
+              ],
+              "expected_id": 54300,
+              "piece_count": 2,
+              "token": "ĠICTV"
+            },
+            {
+              "actual_ids": [
+                2301,
+                239,
+                199064
+              ],
+              "actual_tokens": [
+                "ĠÒ",
+                "ĳ",
+                "ÐµÐ¹"
+              ],
+              "expected_id": 54530,
+              "piece_count": 3,
+              "token": "ĠÒĳÐµÐ¹"
+            },
+            {
+              "actual_ids": [
+                72,
+                13990
+              ],
+              "actual_tokens": [
+                "i",
+                "agra"
+              ],
+              "expected_id": 55892,
+              "piece_count": 2,
+              "token": "iagra"
+            },
+            {
+              "actual_ids": [
+                6422,
+                9222
+              ],
+              "actual_tokens": [
+                "Br",
+                "atz"
+              ],
+              "expected_id": 57721,
+              "piece_count": 2,
+              "token": "Bratz"
+            },
+            {
+              "actual_ids": [
+                3212,
+                266
+              ],
+              "actual_tokens": [
+                "oci",
+                "at"
+              ],
+              "expected_id": 58272,
+              "piece_count": 2,
+              "token": "ociat"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                13916,
+                2873
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "aye",
+                "va"
+              ],
+              "expected_id": 59294,
+              "piece_count": 5,
+              "token": "ĠTyeptyayeva"
+            },
+            {
+              "actual_ids": [
+                42,
+                110617
+              ],
+              "actual_tokens": [
+                "K",
+                "argon"
+              ],
+              "expected_id": 59300,
+              "piece_count": 2,
+              "token": "Kargon"
+            },
+            {
+              "actual_ids": [
+                115797,
+                7291
+              ],
+              "actual_tokens": [
+                "HZ",
+                "nb"
+              ],
+              "expected_id": 59301,
+              "piece_count": 2,
+              "token": "HZnb"
+            },
+            {
+              "actual_ids": [
+                353,
+                2422,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "ĠT",
+                "ye",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59387,
+              "piece_count": 4,
+              "token": "ĠTyeptyay"
+            },
+            {
+              "actual_ids": [
+                68,
+                2808,
+                356
+              ],
+              "actual_tokens": [
+                "e",
+                "pty",
+                "ay"
+              ],
+              "expected_id": 59404,
+              "piece_count": 3,
+              "token": "eptyay"
+            },
+            {
+              "actual_ids": [
+                115797,
+                77
+              ],
+              "actual_tokens": [
+                "HZ",
+                "n"
+              ],
+              "expected_id": 60734,
+              "piece_count": 2,
+              "token": "HZn"
+            }
+          ],
+          "excluded": 0,
+          "ok": false,
+          "passed": 45294,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 45398,
+          "scope": "inserted BPE nodes recorded by tokenizer_surgery_info.json",
+          "vocab_id_mismatches": 0
+        },
+        "strict_backend_retained_same_id_model_vocab": {
+          "available": true,
+          "base_broken": 0,
+          "broken": 0,
+          "checked": 154600,
+          "denominator": 154600,
+          "examples": [],
+          "excluded": 0,
+          "newly_broken": 0,
+          "newly_broken_examples": [],
+          "newly_repaired": 0,
+          "newly_repaired_examples": [],
+          "ok": true,
+          "passed": 154600,
+          "protocol": "tokenizers.Tokenizer.model.tokenize(model_vocab_key) with BPE ignore_merges forced to false",
+          "requested": 154600,
+          "scope": "candidate/base model-vocabulary overlap with identical IDs, excluding added-token contents",
+          "vocab_id_mismatches": 0
+        }
+      },
+      "surgery_info": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer_ignore_merges_false/tokenizer_surgery_info.json",
+      "target": "gpt_oss",
+      "tokenizer_json": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer_ignore_merges_false/tokenizer.json",
+      "tokenizer_sha256": "48acffe999386a2be07f235d9ca9eb58aacbbb9943a76399dd4d6fb865af2b7b",
+      "tokenizer_source": "./artifacts/direct_merge_transfer/gpt_oss/tokenizer_ignore_merges_false"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.0",
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "schema_version": 1,
+  "tokenizer_config": "./configs/direct_merge_transfer_tokenizers.json",
+  "tokenizer_config_sha256": "99808a229ea771ecffc7b08dde1b54ff656b74da2f5ab4ff8f248248e98ef430"
+}

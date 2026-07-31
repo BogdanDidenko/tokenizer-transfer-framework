@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcrrrrr@{}}
+\toprule
+\textbf{Target} & \textbf{Method} & \textbf{Budget} & \textbf{IDs kept} & $\Delta$\textbf{UK} & $\Delta$\textbf{EN} & $\Delta$\textbf{EU} & $\Delta$\textbf{Cyr. agg.} \\
+\midrule
+Nemotron & Ours: script-aware & fixed & 78.5\% & -33.48\% & +0.03\% & +0.01\% & +6.65\% \\
+ & Global last-ID after reset & fixed & 78.5\% & -33.41\% & +0.97\% & +2.08\% & +6.74\% \\
+ & Alabi-style frequency & fixed & 78.5\% & -33.44\% & +0.82\% & +1.96\% & +6.67\% \\
+ & AdaptBPE runtime & fixed & 78.5\% & -27.20\% & +0.07\% & +0.02\% & +33.16\% \\
+ & Purason leaf-frequency & fixed & 74.3\% & -32.78\% & +1.18\% & +2.81\% & -5.38\% \\
+ & Same-size BPE (UK50/EU50) & fixed & 0.0\% & -36.42\% & +8.61\% & -0.44\% & +3.23\% \\
+ & AdaptBPE runtime & +28,134 & 100.0\% & -32.89\% & +0.00\% & +0.00\% & +2.45\% \\
+\midrule
+GPT-OSS & Ours: script-aware & fixed & 77.3\% & -36.60\% & +0.05\% & +0.02\% & +10.06\% \\
+ & Global last-ID after reset & fixed & 77.3\% & -36.56\% & +0.78\% & +2.20\% & +10.10\% \\
+ & Alabi-style frequency & fixed & 77.3\% & -36.58\% & +0.70\% & +2.12\% & +10.06\% \\
+ & AdaptBPE runtime & fixed & 77.3\% & -30.08\% & +0.09\% & +0.03\% & +39.47\% \\
+ & Purason leaf-frequency & fixed & 73.9\% & -35.71\% & +1.06\% & +3.17\% & -4.10\% \\
+ & Same-size BPE (UK50/EU50) & fixed & 0.0\% & -38.16\% & +7.64\% & -0.77\% & +7.14\% \\
+ & AdaptBPE runtime & +45,398 & 100.0\% & -36.55\% & +0.00\% & +0.00\% & +2.76\% \\
+\bottomrule
+\end{tabular}
+\caption{Token-count changes relative to each unmodified base on the pinned evaluation suite (lower is better). ``fixed'' means the same total active tokenizer-ID budget as the corresponding base (BPE model vocabulary plus any added-token layer), not preservation of the old assignments. The first three rows in each block share the target-script reset, donor order, insertion procedure, and slot budget; only the selector for non-Cyrillic fill slots differs. EU is the ES/FR/IT/DE micro-aggregate; Cyr. agg. is the three-language Cyrillic micro-aggregate. ``IDs kept'' is the share of original model-vocabulary rows retaining the same token at the same numeric ID; coincidental matches after fresh retraining round to 0.0\%. The final AdaptBPE row in each block is its published expansion setting and is not fixed-vocabulary.}
+\label{tab:baselines}
+\end{table*}

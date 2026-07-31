@@ -10,3 +10,12 @@ dist/
 artifacts/
 workshop_selection/
 *.png
+.release-work/
+experiments/baselines/.release-cache/
+experiments/baselines/data/**/*.jsonl
+experiments/baselines/data/**/*.jsonl.gz
+experiments/baselines/data/**/*.tar.gz
+!experiments/baselines/artifacts/
+experiments/baselines/artifacts/**
+!experiments/baselines/artifacts/README.md
+!experiments/baselines/artifacts/inputs_lock.json

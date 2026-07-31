@@ -83,8 +83,8 @@ def load_donor_tokens(
     surface) takes precedence over ``keep_scripts``; if neither is given, every
     non-special token is kept.
 
-    Donor id order is ascending so that frequent/early donor tokens are
-    preferred first, matching the notebook's selection order.
+    Donor-vocabulary id order is preserved after filtering. This is a stable
+    tokenizer-defined ordering, not a claim that ids measure corpus frequency.
     """
     if keep is None and keep_scripts is not None:
         keep = make_script_predicate(keep_scripts)
@@ -92,22 +92,26 @@ def load_donor_tokens(
     vocab = _donor_vocab(donor_tokenizer_or_tokens)
 
     out: list[DonorToken] = []
-    seen_surface: set[str] = set()
+    seen_raw_text: set[str] = set()
     for donor_token, donor_id in sorted(vocab.items(), key=lambda kv: kv[1]):
         surface = donor_marker_to_raw_space(donor_token)
         clean = surface.strip()
-        if len(clean) < min_surface_len or clean in seen_surface:
+        raw_text = donor_raw_text(donor_token, clean)
+        if len(clean) < min_surface_len or raw_text in seen_raw_text:
             continue
         if skip_special and SPECIAL_LIKE.match(clean):
             continue
         if keep is not None and not keep(clean):
             continue
-        seen_surface.add(clean)
+        # Leading-space and non-leading-space forms are distinct BPE entries.
+        # Deduplicating on ``clean`` would incorrectly collapse e.g. ``слово``
+        # and ``▁слово`` even though they encode different byte-level keys.
+        seen_raw_text.add(raw_text)
         out.append(DonorToken(
             donor_token=donor_token,
             donor_id=int(donor_id),
             surface=clean,
-            raw_text=donor_raw_text(donor_token, clean),
+            raw_text=raw_text,
             scripts=",".join(sorted(token_scripts(clean))) or "Common/Other",
         ))
     return out

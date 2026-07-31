@@ -1,0 +1,72 @@
+{
+  "characters": 100000000,
+  "language_characters": {
+    "de": 10000000,
+    "en": 10000000,
+    "es": 10000000,
+    "fr": 10000000,
+    "it": 10000000,
+    "uk": 50000000
+  },
+  "language_rows": {
+    "de": 416,
+    "en": 365,
+    "es": 587,
+    "fr": 431,
+    "it": 859,
+    "uk": 13085
+  },
+  "mixture": {
+    "de": {
+      "characters": 10000000,
+      "config": "20231101.de",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "en": {
+      "characters": 10000000,
+      "config": "20231101.en",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "es": {
+      "characters": 10000000,
+      "config": "20231101.es",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "fr": {
+      "characters": 10000000,
+      "config": "20231101.fr",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "it": {
+      "characters": 10000000,
+      "config": "20231101.it",
+      "repo_id": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "split": "train",
+      "text_column": "text"
+    },
+    "uk": {
+      "characters": 50000000,
+      "repo_id": "Goader/hplt-uk-100k",
+      "revision": "949b08d102767ca2039786dea1a538ac0179a092",
+      "split": "train",
+      "text_column": "text"
+    }
+  },
+  "output": "./data/multilingual_uk50_eu50_100000000_chars.jsonl",
+  "rows": 15743,
+  "schema_version": 1,
+  "sha256": "a4360e33d6f10af26c11a380c690635d324aa5c53839fbb30fbe254af2c6dbb3"
+}

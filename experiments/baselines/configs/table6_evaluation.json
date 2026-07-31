@@ -1,0 +1,144 @@
+{
+  "datasets_version": "4.5.0",
+  "original_execution": {
+    "date": "2026-01-30",
+    "timezone": "Europe/Kyiv"
+  },
+  "sampling": {
+    "buffer_size": 100000,
+    "order": [
+      "load_dataset(revision=..., split='train', streaming=True)",
+      "apply the dataset-specific filter, if any",
+      "shuffle(buffer_size=100000, seed=42)",
+      "take(size)"
+    ],
+    "seed": 42,
+    "split": "train",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "sources": [
+    {
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "2ef82308752721255cdbc40f98c3dcbd1edb5c6eba46b3b7e387d980d14dd87f",
+      "expected_words": 22898164,
+      "label": "uk",
+      "name": "malyuk_uk",
+      "repo": "lang-uk/malyuk",
+      "revision": "59c5b6d7384c716562c7a6e5ab853c9246ec06e2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "en",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "4076ae982e3eca1851e398dc18440bf0438c3479d26c6664b2e63c2137298519",
+      "expected_words": 36170971,
+      "label": "en",
+      "name": "c4_en",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "es",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "7a493e1e90a8af4cf1fef5ff2289d54239de0c3bfb112040ab2432dda872efa0",
+      "expected_words": 58482985,
+      "label": "es",
+      "name": "c4_es",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "fr",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "02f33885ab386889bee393715b166c265bf9372dba74106860c19e81cec032f5",
+      "expected_words": 49667708,
+      "label": "fr",
+      "name": "c4_fr",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "it",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "17fa2c6cf247e71a98011d64378d63cd8edea93a43004de633355bb547f02f9e",
+      "expected_words": 44706564,
+      "label": "it",
+      "name": "c4_it",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "de",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "9275c8d2afe3b824fe7b1e72606ae48b33c8b323b06d74a2fecfb0ea5e171865",
+      "expected_words": 45315959,
+      "label": "de",
+      "name": "c4_de",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "ru",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "76e7298c68a55aa018ed1fee7749977c67963e51df0d07705d97fb122c990298",
+      "expected_words": 42557519,
+      "label": "ru",
+      "name": "c4_ru",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "bg",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "5fa87dd7f24fa42b38741d172f9c4edf774828970d0a7092e31e4d496e2afcb3",
+      "expected_words": 44627199,
+      "label": "bg",
+      "name": "c4_bg",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "config": "be",
+      "expected_rows": 100000,
+      "expected_text_sequence_sha256": "5ffbf26d0bd62ad45fa206433cac244f837a6573fd628cc14322087205f5be7e",
+      "expected_words": 43153645,
+      "label": "be",
+      "name": "c4_be",
+      "repo": "allenai/c4",
+      "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "size": 100000,
+      "text_field": "text"
+    },
+    {
+      "expected_rows": 94,
+      "expected_text_sequence_sha256": "1d003376e28d2a9038e85579dfe6e73866366c13fa5872d724a861700737c594",
+      "expected_words": 1868259,
+      "filter": {
+        "field": "alphabet",
+        "value": "Cyrillic"
+      },
+      "label": "crh",
+      "name": "crh_cyrillic",
+      "repo": "QIRIM/crh_monocorpus",
+      "revision": "08b560cc56d4385e243302184e5f25286a109029",
+      "size": 100000,
+      "text_field": "text"
+    }
+  ],
+  "suite": "table6-recovered-v1"
+}

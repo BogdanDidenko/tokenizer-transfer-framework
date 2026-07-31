@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "bytes": 98657597,
+      "name": "tokshop-colm2026-tokenizers-v1.tar.gz",
+      "sha256": "3741ca4ba4c6a03d2b1e3169905809b92a489a1933e65a2489678d37c25fef09",
+      "url": "https://github.com/BogdanDidenko/tokenizer-transfer-framework/releases/download/tokshop-colm2026-repro-v1/tokshop-colm2026-tokenizers-v1.tar.gz"
+    }
+  ],
+  "release_tag": "tokshop-colm2026-repro-v1",
+  "repository": "BogdanDidenko/tokenizer-transfer-framework",
+  "schema_version": 1
+}

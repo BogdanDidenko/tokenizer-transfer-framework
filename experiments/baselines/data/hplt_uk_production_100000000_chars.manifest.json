@@ -1,0 +1,11 @@
+{
+  "characters": 100000000,
+  "output": "./data/hplt_uk_production_100000000_chars.jsonl",
+  "profile": "production",
+  "repo_id": "Goader/hplt-uk-100k",
+  "revision": "949b08d102767ca2039786dea1a538ac0179a092",
+  "rows": 26483,
+  "sha256": "e3fcb80431bba92701031e9d527081edfdeac043f1735346243b590c86e20e9d",
+  "split": "train",
+  "text_column": "text"
+}

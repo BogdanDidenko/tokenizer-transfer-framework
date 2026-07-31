@@ -1,0 +1,198 @@
+{
+  "adapter_spec": "artifacts/adaptbpe_donor_id_expansion/nemotron/runtime.json",
+  "artifact_pins": {
+    "adapter_spec": {
+      "path": "artifacts/adaptbpe_donor_id_expansion/nemotron/runtime.json",
+      "sha256": "a2b3eebe5896b0dad5b3d34b549d1faa36f3a5bbb2d0356d0ae45d7d303f5c02"
+    },
+    "evaluation_manifest": {
+      "path": "data/table6_recovered_v1/manifest.json",
+      "sha256": "a319db1f2b46098d42118af10fe62ecc150fcf3138b32e9b8fc13cb1bfde4b8f"
+    },
+    "tokenizer_config": {
+      "path": "configs/table6_tokenizers_final.json",
+      "sha256": "4de5bc544994d137db93f9bc2e4bb26912e05ac032e3016422287903d63d1a25"
+    },
+    "tokenizer_json": {
+      "path": "artifacts/base/nemotron/tokenizer.json",
+      "sha256": "2471b1a202da7657513c38bb786f0c754235e441ee7d28f3f4e70c982ff753de"
+    }
+  },
+  "batch_size": 256,
+  "compatibility_mode": {
+    "add_special_tokens": true,
+    "aggregation": "EN separate; EU is the micro-aggregate of ES/FR/IT/DE",
+    "word_definition": "maximal non-whitespace spans (regex \\\\S+)"
+  },
+  "complete": true,
+  "legacy_count_validation": null,
+  "manifest": "data/table6_recovered_v1/manifest.json",
+  "method": "AdaptBPE runtime (+28,134 vocab; corrected candidates)",
+  "resolved_source": "artifacts/base/nemotron",
+  "rows": [
+    {
+      "characters": 165394760,
+      "characters_per_token": 3.9694814485783105,
+      "corpus_name": "malyuk_uk",
+      "corpus_path": "data/table6_recovered_v1/malyuk_uk.jsonl.gz",
+      "corpus_sha256": "963d7e1740b64a7d32bb2fb60ac12c3d6db2c0d92fc30f30446953da48b49370",
+      "fertility_tokens_per_whitespace_word": 1.8196476800498067,
+      "language": "uk",
+      "sentences": 100000,
+      "tokenization_seconds": 172.30623429222032,
+      "tokens": 41666591,
+      "utf8_bytes": 295948564,
+      "utf8_bytes_per_token": 7.1027784346456375,
+      "words": 22898164
+    },
+    {
+      "characters": 215292156,
+      "characters_per_token": 4.520015654562318,
+      "corpus_name": "c4_en",
+      "corpus_path": "data/table6_recovered_v1/c4_en.jsonl.gz",
+      "corpus_sha256": "158ba4bad20601accad91f5322538b08cf64b31ff741a1aea579fed0302b0462",
+      "fertility_tokens_per_whitespace_word": 1.3168251137078957,
+      "language": "en",
+      "sentences": 100000,
+      "tokenization_seconds": 127.05168083310127,
+      "tokens": 47630843,
+      "utf8_bytes": 216531872,
+      "utf8_bytes_per_token": 4.546043243450468,
+      "words": 36170971
+    },
+    {
+      "characters": 367084247,
+      "characters_per_token": 3.695706406605295,
+      "corpus_name": "c4_es",
+      "corpus_path": "data/table6_recovered_v1/c4_es.jsonl.gz",
+      "corpus_sha256": "399ac0c453f1786d973d470a571e59a81f9b4285da9fd785ffaf0d3e3c3c874d",
+      "fertility_tokens_per_whitespace_word": 1.6983951999030145,
+      "language": "es",
+      "sentences": 100000,
+      "tokenization_seconds": 262.5836462089792,
+      "tokens": 99327221,
+      "utf8_bytes": 373917305,
+      "utf8_bytes_per_token": 3.7644998142050103,
+      "words": 58482985
+    },
+    {
+      "characters": 313453278,
+      "characters_per_token": 3.5632716464272036,
+      "corpus_name": "c4_fr",
+      "corpus_path": "data/table6_recovered_v1/c4_fr.jsonl.gz",
+      "corpus_sha256": "22c86bc89ee9428bbe66bac38671a864e2fd11abb8a44a1de7171a4a20747d6e",
+      "fertility_tokens_per_whitespace_word": 1.7711272483119214,
+      "language": "fr",
+      "sentences": 100000,
+      "tokenization_seconds": 146.78890479216352,
+      "tokens": 87967831,
+      "utf8_bytes": 323805163,
+      "utf8_bytes_per_token": 3.680949721267994,
+      "words": 49667708
+    },
+    {
+      "characters": 295995091,
+      "characters_per_token": 3.439151837644244,
+      "corpus_name": "c4_it",
+      "corpus_path": "data/table6_recovered_v1/c4_it.jsonl.gz",
+      "corpus_sha256": "4fbbd5a437614b4cd9b01df76b75329e759d9fda82096cef01865e36722ec9a2",
+      "fertility_tokens_per_whitespace_word": 1.9251379953959333,
+      "language": "it",
+      "sentences": 100000,
+      "tokenization_seconds": 114.32275874982588,
+      "tokens": 86066305,
+      "utf8_bytes": 299749481,
+      "utf8_bytes_per_token": 3.4827739032133422,
+      "words": 44706564
+    },
+    {
+      "characters": 326065659,
+      "characters_per_token": 3.549688483935266,
+      "corpus_name": "c4_de",
+      "corpus_path": "data/table6_recovered_v1/c4_de.jsonl.gz",
+      "corpus_sha256": "7db23bf08b27afce849805bf864552fa2ca9d61eb42e6a943327bd324158f2d4",
+      "fertility_tokens_per_whitespace_word": 2.0270461891802842,
+      "language": "de",
+      "sentences": 100000,
+      "tokenization_seconds": 141.72921054204926,
+      "tokens": 91857542,
+      "utf8_bytes": 331534449,
+      "utf8_bytes_per_token": 3.6092240417232153,
+      "words": 45315959
+    },
+    {
+      "characters": 312267193,
+      "characters_per_token": 2.7698929611736496,
+      "corpus_name": "c4_ru",
+      "corpus_path": "data/table6_recovered_v1/c4_ru.jsonl.gz",
+      "corpus_sha256": "52a59a02c80a0eed8d46f67e90b6e890f11a54f8f5ad5cbf82911c3dd8d5cc26",
+      "fertility_tokens_per_whitespace_word": 2.649031185300064,
+      "language": "ru",
+      "sentences": 100000,
+      "tokenization_seconds": 252.05603524995968,
+      "tokens": 112736195,
+      "utf8_bytes": 547088665,
+      "utf8_bytes_per_token": 4.852821802261466,
+      "words": 42557519
+    },
+    {
+      "characters": 286460141,
+      "characters_per_token": 2.562457349051782,
+      "corpus_name": "c4_bg",
+      "corpus_path": "data/table6_recovered_v1/c4_bg.jsonl.gz",
+      "corpus_sha256": "0ea8bd54d8a2b4548526039802810a5a60b34acdc08ca0491287703a462d836a",
+      "fertility_tokens_per_whitespace_word": 2.5050011317089385,
+      "language": "bg",
+      "sentences": 100000,
+      "tokenization_seconds": 251.9659891668707,
+      "tokens": 111791184,
+      "utf8_bytes": 497281879,
+      "utf8_bytes_per_token": 4.448310333666383,
+      "words": 44627199
+    },
+    {
+      "characters": 310808432,
+      "characters_per_token": 2.2937989506700625,
+      "corpus_name": "c4_be",
+      "corpus_path": "data/table6_recovered_v1/c4_be.jsonl.gz",
+      "corpus_sha256": "1cae239acdc60600917f7d35e419a9bca7f08d0962253888eb25bcb090ceaad0",
+      "fertility_tokens_per_whitespace_word": 3.1399299410281567,
+      "language": "be",
+      "sentences": 100000,
+      "tokenization_seconds": 349.19331579096615,
+      "tokens": 135499422,
+      "utf8_bytes": 551978199,
+      "utf8_bytes_per_token": 4.073657221947411,
+      "words": 43153645
+    },
+    {
+      "characters": 13929042,
+      "characters_per_token": 2.1753502898428048,
+      "corpus_name": "crh_cyrillic",
+      "corpus_path": "data/table6_recovered_v1/crh_cyrillic.jsonl.gz",
+      "corpus_sha256": "f6e86ae971fffa2bca9bd8f9c7183bd24e37827cd6202ccd57c95eff565835ee",
+      "fertility_tokens_per_whitespace_word": 3.427322442980336,
+      "language": "crh",
+      "sentences": 94,
+      "tokenization_seconds": 20.60217883414589,
+      "tokens": 6403126,
+      "utf8_bytes": 25344900,
+      "utf8_bytes_per_token": 3.958207288127705,
+      "words": 1868259
+    }
+  ],
+  "runtime_adapter": "adaptbpe",
+  "schema_version": 1,
+  "software": {
+    "python": "3.14.0",
+    "tokenizers": "0.22.1",
+    "transformers": "4.57.3"
+  },
+  "source": "artifacts/base/nemotron",
+  "suite": "table6-recovered-v1",
+  "target": "nemotron",
+  "tokenizer": "nemotron_adaptbpe",
+  "tokenizer_config": "configs/table6_tokenizers_final.json",
+  "total_tokenization_seconds": 1838.5999544602819,
+  "wall_seconds_this_invocation": 1838.616826832993
+}
